@@ -560,7 +560,7 @@ class CubePolygonsSolver:
         '''
         if not self.solved:
             raise RuntimeError(
-                "Trying to access solution before runing solve function")
+                "在调用 solve 函数之前试图访问求解结果")
         cube_polygons: Dict[str, CubePolygon] = {}
         for polygon in self.polygons:
             complete_face: List[str | None] = []
@@ -649,18 +649,17 @@ class CubePolygons(NamedTuple):
         # 0. Check if mesh has 12 edges
         if len(cube.data.edges) != 12:
             raise ExporterException(
-                f"Object {cube.name.split('.')[0]} is not a cube. Number of edges != 12."
+                f"物体 {cube.name.split('.')[0]} 不是立方体：边数不等于 12。"
             )
         # 1. Check if object has 6 quadrilateral faces
         if len(cube.data.polygons) != 6:
             raise ExporterException(
-                f"Object {cube.name.split('.')[0]} is not a cube. Number of faces != 6."
+                f"物体 {cube.name.split('.')[0]} 不是立方体：面数不等于 6。"
             )
         for polygon in cube.data.polygons:
             if len(polygon.vertices) != 4:
                 raise ExporterException(
-                    f"Object {cube.name.split('.')[0]} is not a cube. Not all faces are "
-                    "quadrilateral."
+                    f"物体 {cube.name.split('.')[0]} 不是立方体：并非所有面都是四边形。"
                 )
         # At this point the topology is correct but the cube might be deformed
         # or rotated inside its bound box
@@ -698,13 +697,13 @@ class CubePolygons(NamedTuple):
         solver = CubePolygonsSolver(p_options, list(cube.data.polygons))
         if not solver.solve():
             raise ExporterException(
-                f'Object "{cube.name}" is not a cube.')
+                f'物体 "{cube.name}" 不是立方体。')
 
         try:
             return solver.get_cube_polygons(mirror)
         except TypeError as e:  # Missing argument
             raise ExporterException(
-                f'Object "{cube.name}" is not a cube.'
+                f'物体 "{cube.name}" 不是立方体。'
             ) from e
 
     def __iter__(self) -> Iterator[CubePolygon]:
@@ -822,7 +821,7 @@ class McblendObjectGroup:
         exception.
         '''
         if self.world_origin is None:
-            raise RuntimeError("World origin not defined")
+            raise RuntimeError("未定义世界原点")
         return self.world_origin.matrix_world
 
     def __len__(self):

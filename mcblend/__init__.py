@@ -116,9 +116,9 @@ from .panel import (
 )
 
 bl_info = {
-    "name": "Mcblend",
+    "name": "Mcblend 简体中文",
     "author": "Artur",
-    "description": "An addon that allows to design and animate Minecraft Bedrock Edition models",
+    "description": "用于设计和制作 Minecraft 基岩版模型与动画的插件",
     "blender": (5, 2, 0),
     "version": (13, 0, 0),  # Remember to update the version in the "docs/conf.py"
     "location": "",
@@ -246,15 +246,15 @@ def register():
         type=MCBLEND_UvGroupProperties)
 
     sides = [
-        ("0", "Left", "The left side of the cube"),
-        ("1", "Front", "The front side of the cube"),
-        ("2", "Right", "The right side of the cube"),
-        ("3", "Back", "The back side of the cube"),
-        ("4", "Top", "The top side of the cube"),
-        ("5", "Bottom", "The bottom side of the cube")
+        ("0", "左", "方块的左侧面"),
+        ("1", "前", "方块的正面"),
+        ("2", "右", "方块的右侧面"),
+        ("3", "后", "方块的背面"),
+        ("4", "上", "方块的顶面"),
+        ("5", "下", "方块的底面")
     ]
     bpy.types.Scene.mcblend_active_uv_groups_side = EnumProperty(  # type: ignore
-        items=sides, name="Face")
+        items=sides, name="面")
 
     # Batch export animation page
     bpy.types.Scene.mcblend_batch_export_animation_page = IntProperty(  # type: ignore

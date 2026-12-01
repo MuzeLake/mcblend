@@ -18,6 +18,7 @@ from .operator_func.typed_bpy_access import (
     get_mcblend_events, get_mcblend_active_event, get_mcblend,
     get_mcblend_project)
 from .uv_data import MCBLEND_UvMaskProperties
+from .zh_names import UV_MASK_NAMES, EFFECT_TYPE_NAMES
 
 # GUI
 # UV groups names list
@@ -73,7 +74,7 @@ class MCBLEND_PT_UVGroupPanel(Panel):
     bl_space_type = 'PROPERTIES'
     bl_region_type = 'WINDOW'
     bl_context = 'scene'
-    bl_label = "Mcblend: UV groups"
+    bl_label = "Mcblend: UV 组"
 
     def draw_colors(
             self, mask: MCBLEND_UvMaskProperties, mask_index: int,
@@ -81,7 +82,7 @@ class MCBLEND_PT_UVGroupPanel(Panel):
         '''Draws colors of UV mask.'''
         box = col.box()
         row = box.row()
-        row.label(text='Colors')
+        row.label(text='颜色')
         op_props = row.operator(
             "mcblend.add_uv_mask_color", text="", icon='ADD')
         op_props.mask_index = mask_index
@@ -119,7 +120,7 @@ class MCBLEND_PT_UVGroupPanel(Panel):
         '''Draws stripes of UV mask.'''
         box = col.box()
         row = box.row()
-        row.label(text='Stripes')
+        row.label(text='条纹')
         op_props = row.operator(
             "mcblend.add_uv_mask_stripe", text="", icon='ADD')
         op_props.mask_index = mask_index
@@ -233,7 +234,7 @@ class MCBLEND_PT_UVGroupPanel(Panel):
                 row.prop(
                     mask, "ui_collapsed", text="", icon='DISCLOSURE_TRI_DOWN',
                     emboss=False)
-            row.label(text=f'{mask.mask_type}')
+            row.label(text=UV_MASK_NAMES.get(mask.mask_type, mask.mask_type))
             up_down_row = row.row(align=True)
             # Move down
             if index - 1 >= 0:
@@ -268,7 +269,7 @@ class MCBLEND_PT_UVGroupPanel(Panel):
                 if mask.mask_type == UvMaskTypes.COLOR_PALLETTE_MASK.value:
                     if len(ui_stack) > 1:
                         col.label(
-                            text="This mask can't be put inside mix mask",
+                            text="该遮罩不能放入混合遮罩内",
                             icon='ERROR')
                     else:
                         self.draw_mask_properties(
@@ -343,7 +344,7 @@ class MCBLEND_PT_UVGroupPanel(Panel):
                 "mcblend.export_uv_group", icon='EXPORT')
             # Select side
             row = col.row()
-            row.label(text='Side:')
+            row.label(text='侧面：')
             row.prop(
                 context.scene,  # type: ignore
                 "mcblend_active_uv_groups_side", expand=True)
@@ -417,7 +418,7 @@ class MCBLEND_PT_EventsPanel(Panel):
     bl_space_type = 'PROPERTIES'
     bl_region_type = 'WINDOW'
     bl_context = 'scene'
-    bl_label = "Mcblend: Animation Events"
+    bl_label = "Mcblend: 动画事件"
 
 
     def draw_effect(self, effect: MCBLEND_EffectProperties, index: int, col: UILayout):
@@ -427,7 +428,7 @@ class MCBLEND_PT_EventsPanel(Panel):
         box = col.box()
         col = box.column()
         row = col.row()
-        row.label(text=f'{effect.effect_type}')
+        row.label(text=EFFECT_TYPE_NAMES.get(effect.effect_type, effect.effect_type))
 
         # Delete button
         op_props = row.operator(
@@ -475,7 +476,7 @@ class MCBLEND_PT_ObjectPropertiesPanel(Panel):
     bl_space_type = 'PROPERTIES'
     bl_region_type = 'WINDOW'
     bl_context = 'object'
-    bl_label = "Mcblend: Object Properties"
+    bl_label = "Mcblend: 物体属性"
 
     @classmethod
     def poll(cls, context: Context):
@@ -500,9 +501,9 @@ class MCBLEND_PT_ObjectPropertiesPanel(Panel):
         if mesh_type == MeshType.CUBE.value:
             if object_properties.uv_group != '':
                 col.label(
-                    text=f'UV Group: {object_properties.uv_group}')
+                    text=f'UV 组：{object_properties.uv_group}')
             else:
-                col.label(text="This object doesn't have a UV group")
+                col.label(text="该物体没有 UV 组")
             col.prop(object_properties, "mirror")  # type: ignore
             col.prop(object_properties, "inflate")  # type: ignore
             col.row().prop(object_properties, "min_uv_size")  # type: ignore
@@ -513,7 +514,7 @@ class MCBLEND_PT_ModelPropertiesPanel(Panel):
     bl_space_type = 'PROPERTIES'
     bl_region_type = 'WINDOW'
     bl_context = 'object'
-    bl_label = "Mcblend: Model Properties"
+    bl_label = "Mcblend: 模型属性"
     @classmethod
     def poll(cls, context: Context):
         if context.object is not None:
@@ -549,7 +550,7 @@ class MCBLEND_PT_ModelPropertiesPanel(Panel):
             object_properties,  # type: ignore
             "texture_height")
         col = col.box().column()
-        col.label(text="Texture Generation")
+        col.label(text="贴图生成")
         row = col.row()
         row.prop(
             object_properties,  # type: ignore
@@ -569,7 +570,7 @@ class MCBLEND_PT_ArmatureRenderControllersPanel(Panel):
     bl_space_type = 'PROPERTIES'
     bl_region_type = 'WINDOW'
     bl_context = 'object'
-    bl_label = "Mcblend: Render Controllers"
+    bl_label = "Mcblend: 渲染控制器"
 
     @classmethod
     def poll(cls, context: Context):
@@ -613,7 +614,7 @@ class MCBLEND_PT_ArmatureRenderControllersPanel(Panel):
             row.prop(
                 rc,  # type: ignore
                 "texture",
-                text="Texture")
+                text="贴图")
             # Operator for selecting textures
             op_props = row.operator(
                 "mcblend.fake_rc_select_texture", icon='TEXTURE',
@@ -628,7 +629,7 @@ class MCBLEND_PT_ArmatureRenderControllersPanel(Panel):
 
             box_col.separator()
             row = box_col.row()
-            row.label(text="Materials:")
+            row.label(text="材质：")
             op_props = row.operator(
                 "mcblend.add_fake_rc_material", icon='ADD',
                 text='')
@@ -681,7 +682,7 @@ class MCBLEND_PT_AnimationPropertiesPanel(Panel):
     bl_space_type = 'PROPERTIES'
     bl_region_type = 'WINDOW'
     bl_context = 'object'
-    bl_label = "Mcblend: Animations"
+    bl_label = "Mcblend: 动画"
 
 
     @classmethod
@@ -697,7 +698,7 @@ class MCBLEND_PT_AnimationPropertiesPanel(Panel):
 
         row = col.row()
         row.operator(
-            "mcblend.add_animation", text="New animation"
+            "mcblend.add_animation", text="新建动画"
         )
 
         active_anim_id = get_mcblend(context.object).active_animation
@@ -710,59 +711,59 @@ class MCBLEND_PT_AnimationPropertiesPanel(Panel):
             active_anim = anims[active_anim_id]
             col.prop(
                 active_anim,  # type: ignore
-                "name", text="Name")
+                "name", text="名称")
             row = col.row()
             row.prop(
                 active_anim,  # type: ignore
-                "skip_rest_poses", text="Skip rest poses")
+                "skip_rest_poses", text="跳过静止姿势")
             row.prop(
                 active_anim,  # type: ignore
-                "single_frame", text="Export as pose")
+                "single_frame", text="作为姿势导出")
             row = col.row()
             row.prop(
                 active_anim,  # type: ignore
                 "exclude_from_batch_exports",
-                text="Exclude from batch exports")
+                text="从批量导出中排除")
             col.prop(
                 active_anim,  # type: ignore
                 "override_previous_animation",
-                text="Override previous animation")
+                text="覆盖先前动画")
             if active_anim.single_frame:
                 col.prop(
                     bpy.context.scene,  # type: ignore
-                    "frame_current", text="Frame")
+                    "frame_current", text="当前帧")
             else:
                 col.prop(
                     active_anim,  # type: ignore
-                    "loop", text="Loop")
+                    "loop", text="循环方式")
                 col.prop(
                     active_anim,  # type: ignore
                     "anim_time_update",
-                    text="Anim Time Update")
+                    text="动画时间更新")
                 col.prop(
                     active_anim,  # type: ignore
                     "interpolation_mode",
-                    text="Interpolation Mode")
+                    text="插值模式")
                 col.prop(active_anim, "frame_slice_pattern")
                 col.prop(
                     bpy.context.scene,  # type: ignore
-                    "frame_start", text="Frame start")
+                    "frame_start", text="起始帧")
                 col.prop(
                     bpy.context.scene,  # type: ignore
-                    "frame_end", text="Frame end")
+                    "frame_end", text="结束帧")
                 # Animation optimization options
                 box = col.box()
-                box.label(text="Animation Optimization")
+                box.label(text="动画优化")
                 box.prop(
                     active_anim,  # type: ignore
-                    "optimize_animation", text="Optimize Animation")
+                    "optimize_animation", text="优化动画")
                 
                 # Only show error margin if optimization is enabled
                 if active_anim.optimize_animation:
                     row = box.row()
                     row.prop(
                         active_anim,  # type: ignore
-                        "optimization_error", text="Error Margin (%)")
+                        "optimization_error", text="误差容限 (%)")
 
 # "Other" operators panel
 class MCBLEND_PT_OperatorsPanel(Panel):
@@ -770,7 +771,7 @@ class MCBLEND_PT_OperatorsPanel(Panel):
     Panel that gives the user access to various operators used by Mcblend.
     '''
     # pylint: disable=unused-argument
-    bl_label = "Operators"
+    bl_label = "操作器"
     bl_category = "Mcblend"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
@@ -779,18 +780,18 @@ class MCBLEND_PT_OperatorsPanel(Panel):
         col = self.layout.column()
         box = col.box().column()
         # UV mapping
-        box.label(text="UV mapping")
+        box.label(text="UV 映射")
         box.operator("mcblend.fix_uv")
         box.operator("mcblend.uv_group")
         box.operator("mcblend.clear_uv_group")
         box = col.box().column()
         # Mesh transformations
-        box.label(text="Mesh Transformations")
+        box.label(text="网格变换")
         box.operator("mcblend.set_inflate")
         box.operator("mcblend.separate_mesh_cubes")
         # Automation
         box = col.box().column()
-        box.label(text="Automation")
+        box.label(text="自动化")
         box.operator("mcblend.prepare_physics_simulation")
         box.operator("mcblend.merge_models")
 
@@ -801,7 +802,7 @@ class MCBLEND_PT_ProjectPanel(Panel):
     a Minecraft project (resource- and behavior- pack)
     '''
     # pylint: disable=unused-argument
-    bl_label = "Resource Pack"
+    bl_label = "资源包"
     bl_category = "Mcblend"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
@@ -825,7 +826,7 @@ class MCBLEND_PT_ProjectPanel(Panel):
                 property="selected_entity",
                 search_data=project,  # type: ignore
                 search_property="entities",
-                text="Entity"
+                text="实体"
             )
             if not project.selected_entity in project.entities:
                 return
@@ -835,19 +836,17 @@ class MCBLEND_PT_ProjectPanel(Panel):
                 box.label(text=rc.identifier)
                 if rc.primary_key == -1:
                     box.label(
-                        text=(
-                            "Render controller not found! "
-                            "Using data from client entity."),
+                        text="未找到渲染控制器！正在使用客户端实体中的数据。",
                         icon="ERROR")
 
                 box.prop(
                     rc,  # type: ignore
-                    "geometries", text="Geometry")
+                    "geometries", text="几何体")
                 box.prop(
                     rc,  # type: ignore
-                    "textures", text="Texture")
+                    "textures", text="贴图")
                 materials_box = box.box()
-                materials_box.label(text="Materials")
+                materials_box.label(text="材质")
                 if len(rc.material_patterns) > 0:
                     for material_pattern in rc.material_patterns:
                         materials_box.prop(
@@ -862,7 +861,7 @@ class MCBLEND_PT_ProjectPanel(Panel):
             if project.selected_entity in project.entities:
                 col.operator(
                     "mcblend.import_rp_entity",
-                    text="Import from project"
+                    text="从项目导入"
                 )
         elif project.importer_type == "ATTACHABLE":
             col.prop_search(
@@ -870,7 +869,7 @@ class MCBLEND_PT_ProjectPanel(Panel):
                 property="selected_attachable",
                 search_data=project,  # type: ignore
                 search_property="attachables",
-                text="Attachable"
+                text="附件"
             )
             if not project.selected_attachable in project.attachables:
                 return
@@ -880,19 +879,17 @@ class MCBLEND_PT_ProjectPanel(Panel):
                 box.label(text=rc.identifier)
                 if rc.primary_key == -1:
                     box.label(
-                        text=(
-                            "Render controller not found! "
-                            "Using data from attachable."),
+                        text="未找到渲染控制器！正在使用附件中的数据。",
                         icon="ERROR")
 
                 box.prop(
                     rc,  # type: ignore
-                    "geometries", text="Geometry")
+                    "geometries", text="几何体")
                 box.prop(
                     rc,  # type: ignore
-                    "textures", text="Texture")
+                    "textures", text="贴图")
                 materials_box = box.box()
-                materials_box.label(text="Materials")
+                materials_box.label(text="材质")
                 if len(rc.material_patterns) > 0:
                     for material_pattern in rc.material_patterns:
                         materials_box.prop(
@@ -907,7 +904,7 @@ class MCBLEND_PT_ProjectPanel(Panel):
             if project.selected_attachable in project.attachables:
                 col.operator(
                     "mcblend.import_attachable",
-                    text="Import from project"
+                    text="从项目导入"
                 )
 
 # Resource pack panel
@@ -920,7 +917,7 @@ class MCBLEND_PT_BonePanel(Panel):
     bl_space_type = 'PROPERTIES'
     bl_region_type = 'WINDOW'
     bl_context = 'object'
-    bl_label = "Mcblend: Bone Properties"
+    bl_label = "Mcblend: 骨骼属性"
 
     @classmethod
     def poll(cls, context: Context):
@@ -957,7 +954,7 @@ class MCBLEND_PT_BonePanel(Panel):
         # row.label(text="", icon="BONE_DATA")
         col.prop(
             pose_bone,  # type: ignore
-            "name", text="Bone name", icon="BONE_DATA")
+            "name", text="骨骼名称", icon="BONE_DATA")
         col.prop(
             get_mcblend(pose_bone),  # type: ignore
             "binding")

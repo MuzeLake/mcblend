@@ -15,6 +15,9 @@ from bpy.types import Context
 import numpy as np
 
 from .extra_types import Vector2d, Vector3d
+from ..zh_names import (
+    UV_MASK_NAMES, UV_MASK_DESCS,
+    MIX_MASK_MODE_NAMES, MIX_MASK_MODE_DESCS)
 
 if TYPE_CHECKING:
     from .common import NumpyTable
@@ -44,7 +47,9 @@ def list_mask_types_as_blender_enum(self: Any, context: Context):
     https://docs.blender.org/api/current/bpy.props.html#bpy.props.EnumProperty
     '''
     # pylint: disable=unused-argument
-    return [(i.value, i.value, i.value) for i in UvMaskTypes]
+    return [
+        (i.value, UV_MASK_NAMES[i.value], UV_MASK_DESCS[i.value])
+        for i in UvMaskTypes]
 
 class MixMaskMode(Enum):
     '''MixMaskMode is used to define the behavior of the MixMask'''
@@ -58,7 +63,9 @@ def list_mix_mask_modes_as_blender_enum(self: Any, context: Context):
     Returns list of tuples for creating EnumProperties with MixMaskMode enum.
     '''
     # pylint: disable=unused-argument
-    return [(i.value, i.value, i.value) for i in MixMaskMode]
+    return [
+        (i.value, MIX_MASK_MODE_NAMES[i.value], MIX_MASK_MODE_DESCS[i.value])
+        for i in MixMaskMode]
 
 class Mask(ABC):
     '''Abstract class, parent of all Filters.'''
@@ -82,8 +89,7 @@ class Color(NamedTuple):
         '''Creates color object from hex string e.g. "ffffff"'''
         if len(color) != 6:
             raise ValueError(
-                'The color should be passed as 6 digit a hex number with '
-                'format "rrggbb"'
+                '颜色必须是 6 位十六进制数，格式为 "rrggbb"'
             )
         return Color(
             int(color[:2], 16)/255.0,
@@ -244,7 +250,7 @@ class GradientMask(TwoPointSurfaceMask):
         for i in stripes:
             if i.width < 0:
                 raise ValueError(
-                    'All stripe width must be greater or equal 0')
+                    '所有条纹宽度必须大于或等于 0')
             stripe_width.append(i.width)
             self.stripe_strength.append(i.strength)
         self.stripe_width = np.array(stripe_width)/np.sum(stripe_width)
@@ -423,7 +429,7 @@ class StripesMask(MultiplicativeMask):
 
         for i in stripes:
             if i.width <= 0:
-                raise ValueError('All stripe widths must be greater than 0')
+                raise ValueError('所有条纹宽度必须大于 0')
             self.stripe_width.append(i.width)
             self.stripe_strength.append(i.strength)
         self.horizontal = horizontal
@@ -540,7 +546,7 @@ class MixMask(MultiplicativeMask):
         elif self.mode == 'median':
             mask = np.median(mask_arrays, axis=0)
         else:
-            raise ValueError(f"Unknown mix mode! {self.mode}")
+            raise ValueError(f"未知的混合模式：{self.mode}")
 
         mask = np.interp(mask, (0.0, 1.0), self.strength)
         mask = mask**self.expotent
@@ -643,7 +649,7 @@ def get_masks_from_side(side: CollectionProperty[MCBLEND_UvMaskProperties]) -> S
                     ], strength=s_props.strength, expotent=s_props.expotent,
                     mode=s_props.mode)
             else:
-                raise ValueError('Unknown mask type')
+                raise ValueError('未知的遮罩类型')
             if s_props.ui_hidden:
                 result.append(DummyMask())
             else:

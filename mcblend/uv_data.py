@@ -21,11 +21,11 @@ from .operator_func.texture_generator import (
 class MCBLEND_StripeProperties(PropertyGroup):
     '''Properties of a UV mask stripe.'''
     width: IntProperty(  # type: ignore
-        name='Width', default=1)
+        name='宽度', default=1)
     width_relative: FloatProperty(  # type: ignore
-        name='Width', min=0.0, max=1.0, default=0.1)
+        name='相对宽度', min=0.0, max=1.0, default=0.1)
     strength: FloatProperty(  # type: ignore
-        name='Strength', min=0.0, max=1.0, default=1.0)
+        name='强度', min=0.0, max=1.0, default=1.0)
 
     def json(self, relative: bool) -> Dict[str, Any]:
         '''
@@ -41,7 +41,7 @@ class MCBLEND_StripeProperties(PropertyGroup):
 class MCBLEND_ColorProperties(PropertyGroup):
     '''Properties of a UV mask color.'''
     color: FloatVectorProperty(  # type: ignore
-        name='Color',  subtype='COLOR',
+        name='颜色',  subtype='COLOR',
         min=0, max=1, step=1000, default=(1.0, 1.0, 1.0))
 
     def json(self) -> List[float]:
@@ -54,73 +54,73 @@ class MCBLEND_ColorProperties(PropertyGroup):
 class MCBLEND_UvMaskProperties(PropertyGroup):
     '''Properties of UV mask.'''
     ui_hidden: BoolProperty(  # type: ignore
-        name='Hide', default=False)
+        name='隐藏', default=False)
     ui_collapsed: BoolProperty(  # type: ignore
-        name='Collapse', default=False)
+        name='折叠', default=False)
     mask_type: EnumProperty(  # type: ignore
         items=list_mask_types_as_blender_enum,
-        name='Mask type')
+        name='遮罩类型')
 
     # mode: str  # MixMask
     mode: EnumProperty(  # type: ignore
         items=list_mix_mask_modes_as_blender_enum,
-        name='Mix mode')
+        name='混合模式')
     # MixMask
     children: IntProperty(  # type: ignore
-        name='Number of children', min=1, default=2)
+        name='子遮罩数量', min=1, default=2)
     # colors: List[Color]  # ColorPaletteMask
     colors: CollectionProperty(  # type: ignore
         type=MCBLEND_ColorProperties,
-        name='Colors')
+        name='颜色')
     # interpolate: bool  # ColorPaletteMask
     interpolate: BoolProperty(  # type: ignore
-        name='Interpolate')
+        name='插值')
     # normalize: bool  # ColorPaletteMask
     normalize: BoolProperty(  # type: ignore
-        name='Normalize')
+        name='归一化')
     # p1: Vector2d  # GradientMask EllipseMask RectangleMask
     p1_relative: FloatVectorProperty(  # type: ignore
-        name='Point A', min=0.0, max=1.0, default=(0.0, 0.0), size=2)
+        name='点 A', min=0.0, max=1.0, default=(0.0, 0.0), size=2)
     # p2: Vector2d  # GradientMask EllipseMask RectangleMask
     p2_relative: FloatVectorProperty(  # type: ignore
-        name='Point B', min=0.0, max=1.0, default=(0.0, 0.0), size=2)
+        name='点 B', min=0.0, max=1.0, default=(0.0, 0.0), size=2)
     # p1: Vector2d  # GradientMask EllipseMask RectangleMask
     p1: IntVectorProperty(  # type: ignore
-        name='Point A', default=(0, 0), size=2)
+        name='点 A', default=(0, 0), size=2)
     # p2: Vector2d  # GradientMask EllipseMask RectangleMask
     p2: IntVectorProperty(  # type: ignore
-        name='Point B', default=(0, 0), size=2)
+        name='点 B', default=(0, 0), size=2)
     # stripes: List[Stripe]  # GradientMask StripesMask
     stripes: CollectionProperty(  # type: ignore
         type=MCBLEND_StripeProperties,
-        name='Stripes')
+        name='条纹')
     # relative_boundaries: bool  # GradientMask EllipseMask RectangleMask
     # StripesMask
     relative_boundaries: BoolProperty(  # type: ignore
-        name='Relative boundaries')
+        name='相对边界')
     # expotent: float  # GradientMask EllipseMask RectangleMask RandomMask
     #  MixMask
     expotent: FloatProperty(  # type: ignore
-        name='Expotent', default=1.0, soft_min=-10.0, soft_max=10.0)
+        name='指数', default=1.0, soft_min=-10.0, soft_max=10.0)
     # strength: Vector2d  # EllipseMask RectangleMask RandomMask
     #  MixMask
     strength: FloatVectorProperty(  # type: ignore
-        min=0.0, max=1.0, default=(0.0, 1.0), size=2)
+        name='强度', min=0.0, max=1.0, default=(0.0, 1.0), size=2)
     # hard_edge: bool  # EllipseMask RectangleMask
     hard_edge: BoolProperty(  # type: ignore
-        name='Hard edge')
+        name='硬边')
     # horizontal: bool  # StripesMask
     horizontal: BoolProperty(  # type: ignore
-        name='Horizontal')
+        name='水平')
     # seed: Optional[int]  # RandomMask
     use_seed: BoolProperty(  # type: ignore
-        name='Use seed')
+        name='使用随机种子')
     seed: IntProperty(  # type: ignore
-        name='Seed')
+        name='随机种子')
     # color: Vector3d  # ColorMask
     color: PointerProperty(  # type: ignore
         type=MCBLEND_ColorProperties,
-        name='Color')
+        name='颜色')
 
     def json(self) -> Dict[str, Any]:
         '''
@@ -244,30 +244,30 @@ def _get_uv_group_name(self):
 class MCBLEND_UvGroupProperties(PropertyGroup):
     '''Properties of UV group.'''
     name: StringProperty(  # type: ignore
-        name="Name",
-        description='The name of the UV group.',
+        name="名称",
+        description='UV 组名称。',
         # The Add operator overwrites default value on creation to trigger the
         # update function
         default='',
         maxlen=1024, set=_set_uv_group_name, get=_get_uv_group_name)
     side1: CollectionProperty(  # type: ignore
         type=MCBLEND_UvMaskProperties,
-        description='Collection of the filters for side1 of the cuboid.')
+        description='长方体第 1 面的遮罩集合。')
     side2: CollectionProperty(  # type: ignore
         type=MCBLEND_UvMaskProperties,
-        description='Collection of the filters for side2 of the cuboid.')
+        description='长方体第 2 面的遮罩集合。')
     side3: CollectionProperty(  # type: ignore
         type=MCBLEND_UvMaskProperties,
-        description='Collection of the filters for side3 of the cuboid.')
+        description='长方体第 3 面的遮罩集合。')
     side4: CollectionProperty(  # type: ignore
         type=MCBLEND_UvMaskProperties,
-        description='Collection of the filters for side4 of the cuboid.')
+        description='长方体第 4 面的遮罩集合。')
     side5: CollectionProperty(  # type: ignore
         type=MCBLEND_UvMaskProperties,
-        description='Collection of the filters for side5 of the cuboid.')
+        description='长方体第 5 面的遮罩集合。')
     side6: CollectionProperty(  # type: ignore
         type=MCBLEND_UvMaskProperties,
-        description='Collection of the filters for side6 of the cuboid.')
+        description='长方体第 6 面的遮罩集合。')
 
     def json(self) -> Dict[str, Any]:
         '''

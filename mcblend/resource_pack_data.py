@@ -29,18 +29,17 @@ class MCBLEND_EntityMaterialPattern(PropertyGroup):
     # Reused properties from parent objects for quick access
     active_rc_pk: IntProperty(
         description=(
-            "Primary key of the render controller that owns this material"
-            " pattern")
+            "拥有该材质模式的渲染控制器的主键")
     )
     active_entity_pk: IntProperty(
-        description="Primary key of the active entity")
+        description="活动实体的主键")
 
     # Actual properties of the object
     pattern: StringProperty(
-        description="The pattern value of this material pattern")
+        description="该材质模式的 pattern 值")
     materials: EnumProperty(
         items=enum_entity_materials,
-        description="The material value of this material pattern")
+        description="该材质模式的 material 值")
 
 # RENDER CONTROLLER FOR ENTITY SELECTION
 def enum_entity_geometries(self, context) -> list[tuple[str, str, str]]:
@@ -89,32 +88,31 @@ class MCBLEND_EntityRenderController(PropertyGroup):
     '''
     # Reused properties from parent objects for quick access
     active_entity_pk: IntProperty(
-        description="Primary key of the selected entity")
+        description="所选实体的主键")
 
     # Actual properties of the object
     primary_key: IntProperty(
-        description="Primary key of this render controller")
+        description="该渲染控制器的主键")
     identifier: StringProperty(
-        description="Identifier of this render controller")
+        description="该渲染控制器的标识符")
 
     geometries: EnumProperty(
         items=enum_entity_geometries,
-        description="List of geometries of this render controller")
+        description="该渲染控制器的几何体列表")
         # update=update_geometries)
     textures: EnumProperty(
         items=enum_entity_textures,
-        description="List of textures of this render controller")
+        description="该渲染控制器的贴图列表")
 
     # Material pattern is a star pattern that matches the names of the bones
     # in the geometry to assign materials
     material_patterns: CollectionProperty(
         type=MCBLEND_EntityMaterialPattern,
-        description="List of material patters used by this render controller")
+        description="该渲染控制器使用的材质模式列表")
     fake_material_patterns: EnumProperty(
         description=(
-            "List of materials that can be used by this render controller "
-            "when it is a fake render controller (i.e. it is not in the "
-            "database). It's applied to '*' pattern."),
+            "当该渲染控制器是假渲染控制器（即不在数据库中）时，"
+            "可以使用的材质列表。它会应用到 '*' 模式。"),
         items=enum_fake_entity_material_patterns)
 
 # RENDER CONTROLLER'S MATERIAL FIELD FOR ATTACHABLE SELECTION
@@ -135,18 +133,17 @@ class MCBLEND_AttachableMaterialPattern(PropertyGroup):
     # Reused properties from parent objects for quick access
     active_rc_pk: IntProperty(
         description=(
-            "Primary key of the render controller that owns this material"
-            " pattern")
+            "拥有该材质模式的渲染控制器的主键")
     )
     active_attachable_pk: IntProperty(
-        description="Primary key of the active attachable")
+        description="活动附件的主键")
 
     # Actual properties of the object
     pattern: StringProperty(
-        description="The pattern value of this material pattern")
+        description="该材质模式的 pattern 值")
     materials: EnumProperty(
         items=enum_attachable_materials,
-        description="The material value of this material pattern")
+        description="该材质模式的 material 值")
 
 # RENDER CONTROLLER FOR ATTACHABLE SELECTION
 def enum_attachable_geometries(self, context) -> list[tuple[str, str, str]]:
@@ -195,32 +192,31 @@ class MCBLEND_AttachableRenderController(PropertyGroup):
     '''
     # Reused properties from parent objects for quick access
     active_attachable_pk: IntProperty(
-        description="Primary key of the selected attachable")
+        description="所选附件的主键")
 
     # Actual properties of the object
     primary_key: IntProperty(
-        description="Primary key of this render controller")
+        description="该渲染控制器的主键")
     identifier: StringProperty(
-        description="Identifier of this render controller")
+        description="该渲染控制器的标识符")
 
     geometries: EnumProperty(
         items=enum_attachable_geometries,
-        description="List of geometries of this render controller")
+        description="该渲染控制器的几何体列表")
         # update=update_geometries)
     textures: EnumProperty(
         items=enum_attachable_textures,
-        description="List of textures of this render controller")
+        description="该渲染控制器的贴图列表")
 
     # Material pattern is a star pattern that matches the names of the bones
     # in the geometry to assign materials
     material_patterns: CollectionProperty(
         type=MCBLEND_AttachableMaterialPattern,
-        description="List of material patters used by this render controller")
+        description="该渲染控制器使用的材质模式列表")
     fake_material_patterns: EnumProperty(
         description=(
-            "List of materials that can be used by this render controller "
-            "when it is a fake render controller (i.e. it is not in the "
-            "database). It's applied to '*' pattern."),
+            "当该渲染控制器是假渲染控制器（即不在数据库中）时，"
+            "可以使用的材质列表。它会应用到 '*' 模式。"),
         items=enum_fake_attachable_material_patterns)
 
 # RESOURCE PACK (PROJECT)
@@ -296,36 +292,36 @@ class MCBLEND_ProjectProperties(PropertyGroup):
         items=[
             (
                 "ENTITY",
-                "Import from entity",
-                "Import models of an entity selected from resource pack"
+                "从实体导入",
+                "导入资源包中所选实体的模型"
             ),
             (
                 "ATTACHABLE",
-                "Import from attachable",
-                "Import models of an attachable selected from resource pack"
+                "从附件导入",
+                "导入资源包中所选附件的模型"
             )
         ],
-        name="Importer type",
-        description="The type of the model importer"
+        name="导入器类型",
+        description="模型导入器的类型"
     )
     selected_entity: StringProperty(
         default="",
-        description="Name that identifies the entity to be loaded",
+        description="要加载的实体名称",
         update=update_selected_entity)
     entities: CollectionProperty(
         type=MCBLEND_DbEntry,
-        description="List of the loaded entities")
+        description="已加载的实体列表")
     entity_render_controllers: CollectionProperty(
         type=MCBLEND_EntityRenderController,
-        description="List of render controllers of the entity")
+        description="该实体的渲染控制器列表")
 
     selected_attachable: StringProperty(
         default="",
-        description="Name that identifies the attachable to be loaded",
+        description="要加载的附件名称",
         update=update_selected_attachable)
     attachables: CollectionProperty(
         type=MCBLEND_DbEntry,
-        description="List of the loaded attachables")
+        description="已加载的附件列表")
     attachable_render_controllers: CollectionProperty(
         type=MCBLEND_AttachableRenderController,
-        description="List of render controllers of the attachable")
+        description="该附件的渲染控制器列表")

@@ -44,7 +44,7 @@ def pick_version_parser(parsers: Tuple[str, ...], version: str):
                 map(int, version.split('.')))
         except Exception as e:
             raise ImporterException(
-                f'Unable to parse format version number: {version}') from e
+                f'无法解析格式版本号：{version}') from e
 
     t_parsers = [to_tuple(parser) for parser in parsers]
     t_parsers.sort(reverse=True)
@@ -57,7 +57,7 @@ def pick_version_parser(parsers: Tuple[str, ...], version: str):
             break
     if best_choice is None:
         raise ImporterException(
-            f'Unsupported format version: {version}')
+            f'不支持的格式版本：{version}')
     return '.'.join([str(i) for i in best_choice])
 
 
@@ -120,7 +120,7 @@ class ModelLoader:
         '''
         if not isinstance(obj, list):
             nice_path = '->'.join([str(i) for i in json_path])
-            msg = f'{nice_path}::{name} is not a list.'
+            msg = f'{nice_path}::{name} 不是列表。'
             if more:
                 msg += f' {more}'
             self._error_level_handler(msg, error_level)
@@ -129,8 +129,8 @@ class ModelLoader:
         if not len(obj) == length:
             nice_path = '->'.join([str(i) for i in json_path])
             msg = (
-                f'{nice_path}::{name} has invalid length '
-                f'{len(obj)} != {length}.'
+                f'{nice_path}::{name} 长度无效：'
+                f'{len(obj)} != {length}。'
             )
             if more:
                 msg += f' {more}'
@@ -138,7 +138,7 @@ class ModelLoader:
             return False
         if not all(isinstance(i, types) for i in obj):
             nice_path = '->'.join([str(i) for i in json_path])
-            msg = f'{nice_path}::{name} is not instance of 'f'List[{types}].'
+            msg = f'{nice_path}::{name} 不是 'f'List[{types}] 类型。'
             if more:
                 msg += f' {more}'
             self._error_level_handler(msg, error_level)
@@ -159,7 +159,7 @@ class ModelLoader:
         missing_keys = required_keys - has_keys
         if len(missing_keys) != 0:
             nice_path = '->'.join([str(i) for i in json_path])
-            msg = f'{nice_path}::{what} is missing properties: {missing_keys}.'
+            msg = f'{nice_path}::{what} 缺少属性：{missing_keys}。'
             if more:
                 msg += f' {more}'
             self._error_level_handler(msg, error_level)
@@ -181,16 +181,16 @@ class ModelLoader:
             nice_path = '->'.join([str(i) for i in json_path])
             if len(types) == 1:
                 msg = (
-                    f'{nice_path}::{name} ({type(name)}) is not instance of '
-                    f'{types[0]}.'
+                    f'{nice_path}::{name} ({type(name)}) 不是 '
+                    f'{types[0]} 类型。'
                 )
                 if more:
                     msg += f' {more}'
                 self._error_level_handler(msg, error_level)
             else:
                 msg = (
-                    f'{nice_path}::{name} ({type(name)}) is not instance of '
-                    f'any of the acceptable types: {types}.'
+                    f'{nice_path}::{name} ({type(name)}) 不是任何'
+                    f'可接受的类型：{types}。'
                 )
                 if more:
                     msg += f' {more}'
@@ -214,16 +214,16 @@ class ModelLoader:
         nice_path = '->'.join([str(i) for i in json_path])
         if len(additional_keys) > 1:
             msg = (
-                f'{nice_path}::{what} has unexpected properties: '
-                f'{", ".join(additional_keys)}.')
+                f'{nice_path}::{what} 含有意外的属性：'
+                f'{", ".join(additional_keys)}。')
             if more:
                 msg += f' {more}'
             self._error_level_handler(msg, error_level)
             return False
         if len(additional_keys) == 1:
             msg = (
-                f'{nice_path}::{what} has unexpected '
-                f'property: {additional_keys.pop()}.'
+                f'{nice_path}::{what} 含有意外的'
+                f'属性：{additional_keys.pop()}。'
             )
             if more:
                 msg += f' {more}'
@@ -264,10 +264,10 @@ class ModelLoader:
                         k.startswith('geometry.') or
                         k in ['debug', 'format_version']):
                     self.append_warning(
-                        "Invalid geomtetry name. All 1.8.0 model names must "
-                        "start with 'geometry.' prefix.", [k])
+                        "几何体名称无效。所有 1.8.0 格式的模型名称都必须以 "
+                        "'geometry.' 前缀开头。", [k])
             return true_format_version, parser_version
-        raise ImporterException('Unsupported format version')
+        raise ImporterException('不支持的格式版本')
 
     def _load_geometry(
             self, geometry_name: str,
@@ -319,7 +319,7 @@ class ModelLoader:
                     return result
             raise ImporterException(
                 # Sometimes Python's variable scope is really nice <3
-                f'Unable to find geometry called {full_geometry_name}')
+                f'找不到名为 {full_geometry_name} 的几何体')
 
         if self.parser_version == '1.8.0':
             result = None
@@ -353,9 +353,9 @@ class ModelLoader:
                 if result is not None:
                     return result
             raise ImporterException(
-                f'Unable to find geometry called {full_geometry_name}')
+                f'找不到名为 {full_geometry_name} 的几何体')
         raise ImporterException(
-            f'Unsupported format version: {self.format_version}')
+            f'不支持的格式版本：{self.format_version}')
 
     def _load_description(self, geometry: Any, geometry_path: List[str | int]) -> Dict[str, Any]:
         '''
@@ -395,10 +395,10 @@ class ModelLoader:
                     obj, obj_path = desc[what], geometry_path + [what]
                     success = self._assert_type(
                         what, obj, (int, float), obj_path, ErrorLevel.WARNING,
-                        more="Replaced with default value: 64.")
+                        more="已替换为默认值：64。")
                     success = success and self._assert_type(
                         what, obj, (int,), obj_path, ErrorLevel.WARNING,
-                        more="Rounded down to nearest integer.")
+                        more="已向下取整到最近的整数。")
                     if success:
                         result[what] = int(desc[what])
             if 'visible_bounds_offset' in desc:
@@ -406,7 +406,7 @@ class ModelLoader:
                 obj, obj_path = desc[what], geometry_path + [what]
                 success = self._assert_vector_type(
                     what, obj, 3, (int, float), obj_path, ErrorLevel.WARNING,
-                    more="Replaced with default value: [0, 0, 0].")
+                    more="已替换为默认值：[0, 0, 0]。")
                 if success:
                     result[what] = desc[what]
             for what in ('visible_bounds_width', 'visible_bounds_height'):
@@ -414,7 +414,7 @@ class ModelLoader:
                     obj, obj_path = desc[what], geometry_path + [what]
                     success = self._assert_type(
                         what, obj, (int, float), obj_path, ErrorLevel.WARNING,
-                        more="Replaced with default value: 1.")
+                        more="已替换为默认值：1。")
                     if success:
                         result[what] = desc[what]
             return result
@@ -445,11 +445,11 @@ class ModelLoader:
                     success = self._assert_type(
                         what, desc[what], (int, float),
                         geometry_path + [what], ErrorLevel.WARNING,
-                        more="Replaced with default value: 64.")
+                        more="已替换为默认值：64。")
                     success = success and self._assert_type(
                         what, desc[what], (int,),
                         geometry_path + [what], ErrorLevel.WARNING,
-                        more="Rounded down to nearest integer.")
+                        more="已向下取整到最近的整数。")
                     if success:
                         # The result uses different name than the models
                         # in format version 1.8.0 (e.g texture_width vs
@@ -466,11 +466,11 @@ class ModelLoader:
                     obj, obj_path = desc[what], geometry_path + [what]
                     success = self._assert_type(
                         what, obj, (int, float), obj_path, ErrorLevel.WARNING,
-                        more="Replaced with default value: 1.")
+                        more="已替换为默认值：1。")
                     if success:
                         result[what] = desc[what]
             return result
-        raise ImporterException('Unsupported format version')
+        raise ImporterException('不支持的格式版本')
 
     def _load_bones(
             self, bones: Any, bones_path: List[str | int]
@@ -489,7 +489,7 @@ class ModelLoader:
                 bone_path = bones_path + [i]
                 result.append(self._load_bone(bone, bone_path))
             return result
-        raise ImporterException('Unsupported format version')
+        raise ImporterException('不支持的格式版本')
 
     def _load_bone(
             self, bone: Any, bone_path: List[str | int]) -> Dict[str, Any]:
@@ -541,13 +541,13 @@ class ModelLoader:
                 success = self._assert_type(
                     'binding', bone['binding'], (str,),
                     bone_path + ['binding'], ErrorLevel.WARNING,
-                    more="Skipped.")
+                    more="已跳过。")
                 if success:
                     result['binding'] = bone['binding']
             if 'parent' in bone:
                 success = self._assert_type(
                     'parent', bone['parent'], (str,), bone_path + ['parent'],
-                    ErrorLevel.WARNING, more="Skipped.")
+                    ErrorLevel.WARNING, more="已跳过。")
                 if success:
                     if 'name' in bone and bone['name'] == bone['parent']:
                         self.append_warning(
@@ -560,28 +560,28 @@ class ModelLoader:
                 success = self._assert_vector_type(
                     'pivot', bone['pivot'], 3, (int, float),
                     bone_path + ['pivot'], ErrorLevel.WARNING,
-                    more="Replaced with default value: [0, 0, 0].")
+                    more="已替换为默认值：[0, 0, 0]。")
                 if success:
                     result['pivot'] = bone['pivot']
             if 'rotation' in bone:
                 success = self._assert_vector_type(
                     'rotation', bone['rotation'], 3, (int, float),
                     bone_path + ['rotation'], ErrorLevel.WARNING,
-                    more="Replaced with default value: [0, 0, 0].")
+                    more="已替换为默认值：[0, 0, 0]。")
                 if success:
                     result['rotation'] = bone['rotation']
             if 'mirror' in bone:
                 success = self._assert_type(
                     'mirror', bone['mirror'], (bool,), bone_path + ['mirror'],
                     ErrorLevel.WARNING,
-                    more="Replaced with default value: false.")
+                    more="已替换为默认值：false。")
                 if success:
                     result['mirror'] = bone['mirror']
             if 'inflate' in bone:
                 success = self._assert_type(
                     'inflate', bone['inflate'], (float, int),
                     bone_path + ['inflate'], ErrorLevel.WARNING,
-                    more="Skipped.")
+                    more="已跳过。")
                 if success:
                     result['inflate'] = bone['inflate']
             if 'debug' in bone:
@@ -623,35 +623,35 @@ class ModelLoader:
             if 'parent' in bone:
                 success = self._assert_type(
                     'parent', bone['parent'], (str,), bone_path + ['parent'],
-                    ErrorLevel.WARNING, more="Skipped.")
+                    ErrorLevel.WARNING, more="已跳过。")
                 if success:
                     result['parent'] = bone['parent']
             if 'pivot' in bone:
                 success = self._assert_vector_type(
                     'pivot', bone['pivot'], 3, (int, float),
                     bone_path + ['pivot'], ErrorLevel.WARNING,
-                    more="Replaced with default value: [0, 0, 0].")
+                    more="已替换为默认值：[0, 0, 0]。")
                 if success:
                     result['pivot'] = bone['pivot']
             if 'rotation' in bone:
                 success = self._assert_vector_type(
                     'rotation', bone['rotation'], 3, (int, float),
                     bone_path + ['rotation'], ErrorLevel.WARNING,
-                    more="Replaced with default value: [0, 0, 0].")
+                    more="已替换为默认值：[0, 0, 0]。")
                 if success:
                     result['rotation'] = bone['rotation']
             if 'mirror' in bone:
                 success = self._assert_type(
                     'mirror', bone['mirror'], (bool,), bone_path + ['mirror'],
                     ErrorLevel.WARNING,
-                    more="Replaced with default value: false.")
+                    more="已替换为默认值：false。")
                 if success:
                     result['mirror'] = bone['mirror']
             if 'inflate' in bone:
                 success = self._assert_type(
                     'inflate', bone['inflate'], (float, int),
                     bone_path + ['inflate'], ErrorLevel.WARNING,
-                    more="Skipped.")
+                    more="已跳过。")
                 if success:
                     result['inflate'] = bone['inflate']
             if 'cubes' in bone:
@@ -666,7 +666,7 @@ class ModelLoader:
                 result['poly_mesh'] = self._load_poly_mesh(
                     bone['poly_mesh'], bone_path + ['poly_mesh'])
             return result
-        raise ImporterException('Unsupported format version')
+        raise ImporterException('不支持的格式版本')
 
     def _load_cubes(
             self, cubes: Any, cubes_path: List[Any], default_mirror: bool,
@@ -683,7 +683,7 @@ class ModelLoader:
         if self.parser_version in ('1.16.0', '1.12.0', '1.8.0'):
             if not self._assert_type(
                     'cubes property', cubes, (list,),  # type: ignore
-                    cubes_path, ErrorLevel.WARNING, more="Skipped."):
+                    cubes_path, ErrorLevel.WARNING, more="已跳过。"):
                 return result
             for i, cube in enumerate(cubes):
                 cube_path = cubes_path + [i]
@@ -692,7 +692,7 @@ class ModelLoader:
                         cube, cube_path, default_mirror,
                         default_inflate))
             return result
-        raise ImporterException('Unsupported format version')
+        raise ImporterException('不支持的格式版本')
 
     def _create_default_uv(
             self, size: Vector3d, mirror: bool,
@@ -767,7 +767,7 @@ class ModelLoader:
                     success = self._assert_vector_type(
                         k, cube[k], 3, (int, float),
                         cube_path + [k], ErrorLevel.WARNING,
-                        more="Replaced with default value: [0, 0, 0]")
+                        more="已替换为默认值：[0, 0, 0]")
                     if success:
                         result[k] = cube[k]
 
@@ -775,13 +775,13 @@ class ModelLoader:
                 success = self._assert_type(
                     'inflate', cube['inflate'], (int, float),
                     cube_path + ['inflate'], ErrorLevel.WARNING,
-                    more="Replaced with default value.")
+                    more="已替换为默认值。")
                 if success:
                     result['inflate'] = cube['inflate']
             if 'mirror' in cube:
                 success = self._assert_type(
                     'mirror', cube['mirror'], (bool,), cube_path + ['mirror'],
-                    ErrorLevel.WARNING, more="Replaced with default value.")
+                    ErrorLevel.WARNING, more="已替换为默认值。")
                 if success:
                     result['mirror'] = cube['mirror']
             if 'uv' in cube:
@@ -789,7 +789,7 @@ class ModelLoader:
                     'uv', cube['uv'],
                     (list, dict),  # type: ignore
                     cube_path + ['uv'],
-                    ErrorLevel.WARNING, more="Replaced with default value.")
+                    ErrorLevel.WARNING, more="已替换为默认值。")
                 if success:
                     if isinstance(cube['uv'], dict):
                         result['uv'] = self._load_uv(
@@ -800,7 +800,7 @@ class ModelLoader:
                         success = self._assert_vector_type(
                             'uv', cube['uv'], 2, (int, float),
                             cube_path + ['uv'], ErrorLevel.WARNING,
-                            more="Replaced with default value.")
+                            more="已替换为默认值。")
                         if success:
                             result['uv'] = self._create_default_uv(
                                 tuple(result['size']),  # type: ignore
@@ -824,7 +824,7 @@ class ModelLoader:
                     success = self._assert_vector_type(
                         k, cube[k], 3, (int, float),
                         cube_path + [k], ErrorLevel.WARNING,
-                        more="Replaced with default value: [0, 0, 0]")
+                        more="已替换为默认值：[0, 0, 0]")
                     if success:
                         result[k] = cube[k]
 
@@ -832,23 +832,23 @@ class ModelLoader:
                 success = self._assert_type(
                     'inflate', cube['inflate'], (int, float),
                     cube_path + ['inflate'], ErrorLevel.WARNING,
-                    more="Replaced with default value.")
+                    more="已替换为默认值。")
                 if success:
                     result['inflate'] = cube['inflate']
             if 'mirror' in cube:
                 success = self._assert_type(
                     'mirror', cube['mirror'], (bool,), cube_path + ['mirror'],
-                    ErrorLevel.WARNING, more="Replaced with default value.")
+                    ErrorLevel.WARNING, more="已替换为默认值。")
                 if success:
                     result['mirror'] = cube['mirror']
             if 'uv' in cube:
                 success = self._assert_type(
                     'uv', cube['uv'], (list,),  # type: ignore
                     cube_path + ['uv'],
-                    ErrorLevel.WARNING, more="Replaced with default value.")
+                    ErrorLevel.WARNING, more="已替换为默认值。")
                 success = success and self._assert_vector_type(
                     'uv', cube['uv'], 2, (int, float), cube_path + ['uv'],
-                    ErrorLevel.WARNING, more="Replaced with default value.")
+                    ErrorLevel.WARNING, more="已替换为默认值。")
                 if success:
                     result['uv'] = self._create_default_uv(
                         tuple(result['size']),  # type: ignore
@@ -860,7 +860,7 @@ class ModelLoader:
                     tuple(result['size']),  # type: ignore
                     result['mirror'])  # type: ignore
             return result
-        raise ImporterException('Unsupported format version')
+        raise ImporterException('不支持的格式版本')
 
     def _load_poly_mesh(
             self, poly_mesh: Any,
@@ -886,13 +886,13 @@ class ModelLoader:
                 'poly_mesh', poly_mesh,
                 (dict,),  # type: ignore
                 poly_mesh_path,
-                ErrorLevel.WARNING, more="Replaced with default value.")
+                ErrorLevel.WARNING, more="已替换为默认值。")
             if not success:
                 return result
             # There is no required keys {} is a valid poly_mesh
             success = self._assert_required_keys(
                 'poly_mesh', set(poly_mesh.keys()), {'polys'}, poly_mesh_path,
-                ErrorLevel.WARNING, more="Replaced with default value.")
+                ErrorLevel.WARNING, more="已替换为默认值。")
             if not success:
                 return result
             acceptable_keys = {
@@ -905,7 +905,7 @@ class ModelLoader:
                 success = self._assert_type(
                     'normalized_uvs', poly_mesh['normalized_uvs'], (bool,),
                     poly_mesh_path + ['normalized_uvs'], ErrorLevel.WARNING,
-                    more="Replaced with default value: false")
+                    more="已替换为默认值：false")
                 if success:
                     result['normalized_uvs'] = poly_mesh['normalized_uvs']
             if 'positions' in poly_mesh:
@@ -915,13 +915,13 @@ class ModelLoader:
                     'positions', positions,
                     (list,),  # type: ignore
                     positions_path,
-                    ErrorLevel.WARNING, more="Ignored.")
+                    ErrorLevel.WARNING, more="已忽略。")
                 if success:
                     for position_id, position in enumerate(positions):
                         success = self._assert_vector_type(
                             'position', position, 3, (float, int,),
                             positions_path + [position_id], ErrorLevel.WARNING,
-                            more="Ignored entire polymesh positions list.")
+                            more="整个 polymesh positions 列表已忽略。")
                         if not success:
                             result['positions'] = []
                             break
@@ -932,13 +932,13 @@ class ModelLoader:
                 success = self._assert_type(
                     'normals', normals, (list,),  # type: ignore
                     normals_path,
-                    ErrorLevel.WARNING, more="Ignored.")
+                    ErrorLevel.WARNING, more="已忽略。")
                 if success:
                     for normal_id, normal in enumerate(normals):
                         success = self._assert_vector_type(
                             'normal', normal, 3, (float, int,),
                             normals_path + [normal_id], ErrorLevel.WARNING,
-                            more="Ignored entire polymesh normals list.")
+                            more="整个 polymesh normals 列表已忽略。")
                         if not success:
                             result['normals'] = []
                             break
@@ -949,13 +949,13 @@ class ModelLoader:
                 success = self._assert_type(
                     'uvs', uvs, (list,),  # type: ignore
                     uvs_path, ErrorLevel.WARNING,
-                    more="Ignored.")
+                    more="已忽略。")
                 if success:
                     for uv_id, uv in enumerate(uvs):
                         self._assert_vector_type(
                             'uv', uv, 2, (float, int,),
                             uvs_path + [uv_id], ErrorLevel.WARNING,
-                            more="Ignored entire polymesh uvs list.")
+                            more="整个 polymesh uvs 列表已忽略。")
                         if not success:
                             result['uvs'] = []
                             break
@@ -979,7 +979,7 @@ class ModelLoader:
                     success = self._assert_type(
                         'poly', poly, (list,),  # type: ignore
                         poly_path, ErrorLevel.WARNING,
-                        more="Ignored polygon.")
+                        more="已忽略该多边形。")
                     if not success:
                         continue
                     result['polys'].append(curr_result_poly)  # type: ignore
@@ -987,14 +987,14 @@ class ModelLoader:
                         success = self._assert_vector_type(
                             'vertex', poly_vertex, 3, (int,),
                             poly_path + [poly_vertex_id], ErrorLevel.WARNING,
-                            more="Replaced with default value: [0, 0, 0]")
+                            more="已替换为默认值：[0, 0, 0]")
                         if success:
                             curr_result_poly.append(
                                 tuple(poly_vertex))  # type: ignore
                         else:
                             curr_result_poly.append((0, 0, 0))
             return result
-        raise ImporterException('Unsupported format version')
+        raise ImporterException('不支持的格式版本')
 
     def _create_default_polys(
             self, grouping_mode: str, positions: List[List[float]],
@@ -1023,21 +1023,19 @@ class ModelLoader:
             group_size = 4
         else:
             raise ImporterException(
-                f'{poly_mesh_path + ["polys"]}::{"polys"} is not an a list of '
-                'polys or a literal string "quad_list" or "tri_list"')
+                f'{poly_mesh_path + ["polys"]}::{"polys"} 既不是 polys 列表，'
+                '也不是字面量 "quad_list" 或 "tri_list"')
         # Check if positions, normals and uvs are the same lengths
         pos_length = len(positions)
         if not pos_length == len(normals) == len(uvs):
             raise ImporterException(
-                f'{poly_mesh_path}::"positions", "normals" and "uvs" are not '
-                'the same lengths. They must be the same lengths in "tri_list"'
-                ' and "quad_list" polys grouping mode.')
+                f'{poly_mesh_path}::"positions"、"normals" 和 "uvs" 的长度不'
+                '相同；在 "tri_list" 和 "quad_list" 分组模式下三者长度必须一致。')
         # Check if list length is divisible by the group_size
         if not pos_length % group_size == 0:
             raise ImporterException(
-                f'{poly_mesh_path}::"positions" list length must be '
-                f'divisible by {group_size} when you use grouping mode: '
-                f'{grouping_mode}.')
+                f'{poly_mesh_path}::"positions" 列表长度在使用分组模式 '
+                f'{grouping_mode} 时必须能被 {group_size} 整除。')
         # Build default polys property in list format
         result = np.repeat(
             range(pos_length), 3
@@ -1076,7 +1074,7 @@ class ModelLoader:
             success = self._assert_type(
                 'uv', uv, (dict,),  # type: ignore
                 uv_path, ErrorLevel.WARNING,
-                more="Replaced with default value.")
+                more="已替换为默认值。")
             if not success:
                 return result
             # There is no required keys {} is a valid UV
@@ -1097,7 +1095,7 @@ class ModelLoader:
                     result[k] = self._load_uv_face(
                         uv[k], uv_path + [k], dimensions)
             return result
-        raise ImporterException('Unsupported format version')
+        raise ImporterException('不支持的格式版本')
 
     def _load_uv_face(
             self, uv_face: Any, uv_face_path: List[str | int],
@@ -1118,13 +1116,13 @@ class ModelLoader:
             success = self._assert_type(
                 'uv_face', uv_face, (dict,),  # type: ignore
                 uv_face_path, ErrorLevel.WARNING,
-                more="Replaced with default value.")
+                more="已替换为默认值。")
             if not success:
                 return result
             self._assert_required_keys(
                 'uv', set(uv_face.keys()), {'uv'}, uv_face_path,
                 ErrorLevel.WARNING,
-                more="Replaced with default value [0, 0]")
+                more="已替换为默认值 [0, 0]")
             self._assert_acceptable_keys(
                 'uv_face', set(uv_face.keys()),
                 {"uv", "uv_size"}, uv_face_path,
@@ -1134,7 +1132,7 @@ class ModelLoader:
             success = self._assert_vector_type(
                 'uv', uv_face['uv'], 2, (int, float),
                 uv_face_path + ['uv'], error_level=ErrorLevel.WARNING,
-                more="Replaced with default value [0, 0]")
+                more="已替换为默认值 [0, 0]")
             if success:
                 result["uv"] = uv_face["uv"]
             if "uv_size" in uv_face:
@@ -1145,7 +1143,7 @@ class ModelLoader:
                 if success:
                     result["uv_size"] = uv_face["uv_size"]
             return result
-        raise ImporterException('Unsupported format version')
+        raise ImporterException('不支持的格式版本')
 
     def _load_locators(
             self, locators: Any,
@@ -1162,14 +1160,14 @@ class ModelLoader:
         if self.parser_version in ['1.16.0', '1.12.0', '1.8.0']:
             success = self._assert_type(
                 'locators property', locators, (dict,),  # type: ignore
-                locators_path, ErrorLevel.WARNING, more="Ignored.")
+                locators_path, ErrorLevel.WARNING, more="已忽略。")
             if not success:
                 return result
             for i, locator in locators.items():
                 locator_path = locators_path + [i]
                 result[i] = self._load_locator(locator, locator_path)
             return result
-        raise ImporterException('Unsupported format version')
+        raise ImporterException('不支持的格式版本')
 
     def _load_locator(
             self, locator: Any, locator_path: List[str | int]) -> Any:
@@ -1185,7 +1183,7 @@ class ModelLoader:
                 success = self._assert_vector_type(
                     'locator', locator, 3, (int, float), locator_path,
                     ErrorLevel.WARNING,
-                    more="Replaced with default value: [0, 0, 0]")
+                    more="已替换为默认值：[0, 0, 0]")
                 if not success:
                     return result
                 return {"offset": locator, "rotation": [0, 0, 0]}  # type: ignore
@@ -1200,14 +1198,14 @@ class ModelLoader:
                     success = self._assert_vector_type(
                         'offset', locator['offset'], 3, (int, float),
                         locator_path + ['offset'], ErrorLevel.WARNING,
-                        more="Replaced with default value: [0, 0, 0]")
+                        more="已替换为默认值：[0, 0, 0]")
                     if success:
                         result["offset"] = locator["offset"]
                 if "rotation" in locator:
                     success = self._assert_vector_type(
                         'rotation', locator['rotation'], 3, (int, float),
                         locator_path + ['rotation'], ErrorLevel.WARNING,
-                        more="Replaced with default value: [0, 0, 0]")
+                        more="已替换为默认值：[0, 0, 0]")
                     if success:
                         result["rotation"] = locator["rotation"]
                 return result
@@ -1219,11 +1217,11 @@ class ModelLoader:
             success = self._assert_vector_type(
                 'locator', locator, 3, (int, float), locator_path,
                 ErrorLevel.WARNING,
-                more="Replaced with default value: [0, 0, 0]")
+                more="已替换为默认值：[0, 0, 0]")
             if not success:
                 return {"offset": [0, 0, 0], "rotation": [0, 0, 0]}
             return {"offset": locator, "rotation": [0, 0, 0]}
-        raise ImporterException('Unsupported format version')
+        raise ImporterException('不支持的格式版本')
 
 
 class ImportLocator:
@@ -1454,7 +1452,7 @@ class ImportGeometry:
                 # This should never happen, primitive_cube_add should always
                 # add UV layer to the object
                 if cube_obj.data.uv_layers.active is None:
-                    raise ImporterException('No UV layer found in the cube!')
+                    raise ImporterException('方块中未找到 UV 层！')
                 _set_uv(
                     self.uv_converter,
                     CubePolygons.build(cube_obj, cube.mirror),
@@ -1535,7 +1533,7 @@ class ImportGeometry:
                 else:
                     del mesh
                     raise ImporterException(
-                        'Invalid poly_mesh geometry!')
+                        '无效的 poly_mesh 几何体！')
 
             for locator in bone.locators:
                 # 1. Spawn locator (empty)
@@ -1848,7 +1846,7 @@ def add_bone(
     '''
     import_bone_blend_empty = import_bone.blend_empty
     if import_bone_blend_empty is None:
-        raise ValueError("Failed to add bone.")
+        raise ValueError("添加骨骼失败。")
     matrix_world = import_bone_blend_empty.matrix_world
     bone = edit_bones.new(import_bone.name)
     bone.head = cast(List[float], (0.0, 0.0, 0.0))

@@ -369,8 +369,8 @@ class AnimationExport:
                     for range_str, count in range_counts.items():
                         if count == 0:
                             self.warnings.append(
-                                f"Frame range '{range_str}' did not add any "
-                                "frames to the animation."
+                                f"帧区间 '{range_str}' 没有为动画"
+                                "添加任何帧。"
                             )
                 bone_states = ObjectKeyframesInfo(
                     context.object,

@@ -83,7 +83,7 @@ class Suggestion(NamedTuple):
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, Suggestion):
             raise NotImplementedError(
-                "Suggestions can only be compared to other suggestions.")
+                "Suggestion 只能与其他 Suggestion 进行比较。")
         return self.position == other.position and self.corner == other.corner
 
     def __lt__(self, other: object):
@@ -101,7 +101,7 @@ class Suggestion(NamedTuple):
         '''
         if not isinstance(other, Suggestion):
             raise NotImplementedError(
-                "Suggestions can only be compared to other suggestions.")
+                "Suggestion 只能与其他 Suggestion 进行比较。")
         self_distance = max(self.position)
         other_distance = max(other.position)
         if self_distance == other_distance:
@@ -603,13 +603,11 @@ class UvModelMerger(McblendObjUvBox):
 
     def new_uv_layer(self):
         raise RuntimeError(
-            'This type of object only moves the UVs, it should never create a '
-            'new UV layer')
+            '这类物体只负责移动 UV，绝不应创建新的 UV 层')
 
     def clear_uv_layers(self):
         raise RuntimeError(
-            'This type of object only moves the UVs, it should never clear the '
-            'UV layers')
+            '这类物体只负责移动 UV，绝不应清空 UV 层')
 
     def set_blender_uv(self, converter: CoordinatesConverter):
         reverse_converter = self.get_reverse_converter()

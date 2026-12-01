@@ -76,7 +76,7 @@ def get_pks_for_model_improt(
         pk = project.attachables[project.selected_attachable].primary_key
         render_controllers = project.attachable_render_controllers
     else:
-        raise ValueError("Expected 'entity' or 'attachable'")
+        raise ValueError("应为 'entity' 或 'attachable'")
 
     # 2. Build a dictionary with PKs of all of the queries needed to load the
     # data about the model

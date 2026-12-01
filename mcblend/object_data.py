@@ -16,6 +16,9 @@ from bpy.props import (
 from .operator_func.common import MeshType, AnimationLoopType, ModelOriginType
 from .operator_func.typed_bpy_access import get_mcblend_events
 from .common_data import MCBLEND_JustName
+from .zh_names import (
+    EFFECT_TYPE_NAMES, EFFECT_TYPE_DESCS,
+    MESH_TYPE_NAMES, MESH_TYPE_DESCS)
 
 # Animation properties
 class EffectTypes(Enum):
@@ -30,7 +33,9 @@ def list_effect_types_as_blender_enum(self, context):
     List effect types for EnumProperty.
     '''
     # pylint: disable=unused-argument
-    return [(i.value, i.value, i.value) for i in EffectTypes]
+    return [
+        (i.value, EFFECT_TYPE_NAMES[i.value], EFFECT_TYPE_DESCS[i.value])
+        for i in EffectTypes]
 
 class MCBLEND_EffectProperties(PropertyGroup):
     '''
@@ -38,27 +43,27 @@ class MCBLEND_EffectProperties(PropertyGroup):
     '''
     effect_type: EnumProperty(
         items=list_effect_types_as_blender_enum,
-        name='Effect type')
+        name='效果类型')
     effect: StringProperty(
-        name="Effect",
-        description='The name of the effect',
+        name="效果",
+        description='效果名称',
         default='',
         maxlen=1024)
     locator: StringProperty(
-        name="Locator",
-        description='The name of the locator',
+        name="定位器",
+        description='定位器名称',
         default='',
         maxlen=1024)
     pre_effect_script: StringProperty(
-        name="Pre effect script",
-        description='A Molang script to run before the effect is played',
+        name="效果前脚本",
+        description='效果播放前执行的 Molang 脚本',
         default='',
         maxlen=2048)
     bind_to_actor: BoolProperty(
-        name="Bind to actor",
+        name="绑定到实体",
         description=(
-            "Specifies whether the effect should be spawned in the world "
-            "without being bound to the model"),
+            "指定效果是否应直接生成在世界中，"
+            "而不绑定到模型"),
         default=True)
 
 def get_unused_event_name(base_name: str, i=1):
@@ -117,15 +122,15 @@ class MCBLEND_EventProperties(PropertyGroup):
     A collection of sound and particle events.
     '''
     name: StringProperty(
-        name="Name",
-        description="The name of the of the event",
+        name="名称",
+        description="事件名称",
         # The Add operator overwrites default value on creation to trigger the
         # update function
         default='',
         maxlen=1024, set=_set_event_name, get=_get_event_name)
     effects: CollectionProperty(
         type=MCBLEND_EffectProperties,
-        name='Sound effects')
+        name='音效')
 
     def get_effects_dict(self) -> Tuple[List[Dict], List[Dict]]:
         '''
@@ -147,101 +152,97 @@ class MCBLEND_EventProperties(PropertyGroup):
             elif effect.effect_type == EffectTypes.SOUND_EFFECT.value:
                 sound_effects.append({"effect": effect.effect})
             else:
-                raise ValueError('Unknown effect type.')
+                raise ValueError('未知的效果类型。')
         return sound_effects, particle_effects
 
 class MCBLEND_TimelineMarkerProperties(PropertyGroup):
     '''Saves the data about a timeline marker.'''
     name: StringProperty(
-        name="Name",
-        description="The name of the timeline marker",
+        name="名称",
+        description="时间轴标记名称",
         default="marker",
         maxlen=1024
     )
     frame: IntProperty(
-        name="Frame",
+        name="帧",
         default=0
     )
 
 class MCBLEND_AnimationProperties(PropertyGroup):
     '''Properties of an animation template.'''
     name: StringProperty(
-        name="Name",
-        description="The name of the animation",
+        name="名称",
+        description="动画名称",
         default="animation",
         maxlen=1024
     )
     single_frame: BoolProperty(
-        name="Single frame",
+        name="单帧",
         description=(
-            "Whether the animation should be exported as a single, "
-            "looped frame"),
+            "是否将该动画导出为单帧"),
         default=False,
     )
     skip_rest_poses: BoolProperty(
-        name="Skip rest poses",
+        name="跳过静止姿势",
         description=(
-            "Whether bone transformations that represent a rest position "
-            "throughout the whole animation should be ignored"),
+            "整个动画期间都保持静止姿势的骨骼变换是否应被忽略"),
         default=False,
     )
     override_previous_animation: BoolProperty(
-        name="Override previos animation",
+        name="覆盖先前动画",
         description=(
-            "Sets the \"override_previous_animation\" property of the "
-            "Minecraft animation"),
+            "设置 Minecraft 动画的 \"override_previous_animation\" 属性"),
         default=False,
     )
     anim_time_update: StringProperty(
-        name="anim_time_update",
+        name="动画时间更新",
         description=(
-            "Sets the \"anim_time_update\" value of the Minecraft animation"),
+            "设置 Minecraft 动画的 \"anim_time_update\" 值"),
         default="",
         maxlen=1024
     )
     interpolation_mode: EnumProperty(
         items=(
-            ('AUTO', 'Auto', 'Use the interpolation mode detected from Blender keyframes'),
-            ('LINEAR', 'Linear', 'Force all keyframes to use linear interpolation'),
-            ('SMOOTH', 'Smooth', 'Force all keyframes to use smooth interpolation'),
-            ('STEP', 'Step', 'Force all keyframes to use step interpolation')
+            ('AUTO', '自动', '使用从 Blender 关键帧自动检测的插值方式'),
+            ('LINEAR', '线性', '强制所有关键帧使用线性插值'),
+            ('SMOOTH', '平滑', '强制所有关键帧使用平滑插值'),
+            ('STEP', '阶梯', '强制所有关键帧使用阶梯插值')
         ),
-        name='Interpolation Mode',
-        description='Control how keyframes are interpolated',
+        name='插值模式',
+        description='控制关键帧的插值方式',
         default='AUTO'
     )
     loop: EnumProperty(
         items=(
             (
-                AnimationLoopType.TRUE.value, AnimationLoopType.TRUE.value,
-                'The animation is looped'
+                AnimationLoopType.TRUE.value, '循环',
+                '动画循环播放'
             ),
             (
-                AnimationLoopType.FALSE.value, AnimationLoopType.FALSE.value,
-                'The animation has no effect on entity after it finished'
+                AnimationLoopType.FALSE.value, '不循环',
+                '动画播放结束后不影响实体'
             ),
             (
                 AnimationLoopType.HOLD_ON_LAST_FRAME.value,
-                AnimationLoopType.HOLD_ON_LAST_FRAME.value,
-                'After the end of animation the entity stays in the pose from '
-                'the last frame'
+                '保持最后一帧',
+                '动画结束后实体保持最后一帧的姿势'
             )
-        ), name='Loop')
+        ), name='循环方式')
     frame_start: IntProperty(
-        name="Frame start",
-        description="The first frame of the animation",
+        name="起始帧",
+        description="动画的第一帧",
         default=0,
         min=0
     )
     frame_current: IntProperty(
-        name="Frame current",
-        description="The current frame of the animation",
+        name="当前帧",
+        description="动画的当前帧",
         default=100,
         min=0
     )
     frame_end: IntProperty(
-        name="Frame end",
-        description="The last frame of the animation",
+        name="结束帧",
+        description="动画的最后一帧",
         default=100,
         min=0
     )
@@ -249,21 +250,20 @@ class MCBLEND_AnimationProperties(PropertyGroup):
         type=MCBLEND_TimelineMarkerProperties,
     )
     optimize_animation: BoolProperty(
-        name="Optimize Animation",
+        name="优化动画",
         description=(
-            "Remove redundant keyframes to optimize the animation file size"),
+            "移除冗余关键帧以减小动画文件体积"),
         default=False,
     )
     exclude_from_batch_exports: BoolProperty(
-        name="Exclude from batch exports",
-        description="Skip this animation when using the Batch Export operator",
+        name="从批量导出中排除",
+        description="使用批量导出时跳过该动画",
         default=False,
     )
     optimization_error: FloatProperty(
-        name="Error Margin (%)",
+        name="误差容限 (%)",
         description=(
-            "Maximum allowed error margin for optimization (higher "
-            "values mean more optimization but less accuracy)"),
+            "优化允许的最大误差（数值越大优化越多，但精度越低）"),
         default=5.0,
         min=0.0,
         max=100.0,
@@ -272,39 +272,34 @@ class MCBLEND_AnimationProperties(PropertyGroup):
         type=MCBLEND_JustName
     )
     frame_slice_pattern: StringProperty(
-        name="Extra frames",
+        name="额外帧",
         description=(
-            'A pattern to specify extra frames or frame ranges to include in '
-            'the animation, supplementing the standard keyframes. Uses a '
-            'colon-separated format:\n\n'
-            '- START:END - Includes all integer frames from START to END '
-            '(inclusive). Example: "1:10" adds frames 1, 2, 3, 4, 5, 6, 7, '
-            '8, 9, 10.\n'
-            '- START:STEP:END - Includes frames from START to END, '
-            'incrementing by STEP. Example: "1:2:10" adds frames 1, 3, 5, 7, '
-            '9.\n'
-            '- FRAME - Includes a single frame. Example: "1" adds frame 1.\n'
-            '- START: - All frames from START to the end of the animation.\n'
-            '- START:STEP: - All frames from START to the end of the '
-            'animation, incrementing by STEP. Example: "1:2:" adds frames 1, '
-            '3, 5, 7, 9...\n\n'
-            'You can define multiple patterns by separating them with commas. '
-            'For instance, "1:5, 10:2:20, 25, 27" would include frames 1 '
-            'through 5, then 10, 12, ..., 20, and finally frames 25 and 27'
+            '用于指定在标准关键帧之外还要收录的额外帧或帧区间的模式。'
+            '格式以冒号分隔：\n\n'
+            '- 起始:结束 - 收录从起始到结束（含）的所有整数帧。'
+            '例如 "1:10" 会加入第 1~10 帧。\n'
+            '- 起始:步长:结束 - 收录从起始到结束、步长为 STEP 的帧。'
+            '例如 "1:2:10" 会加入第 1、3、5、7、9 帧。\n'
+            '- 单帧 - 只收录一帧，例如 "1" 加入第 1 帧。\n'
+            '- 起始: - 从起始到动画结尾的全部帧。\n'
+            '- 起始:步长: - 从起始到动画结尾、按步长递增的全部帧。'
+            '例如 "1:2:" 会加入第 1、3、5、7、9… 帧。\n\n'
+            '可以用逗号分隔定义多个模式。例如 "1:5, 10:2:20, 25, 27" '
+            '会收录第 1~5 帧、第 10、12…20 帧，以及第 25、27 帧'
         ),
         default="",
         maxlen=1024
     )
     action: StringProperty(
-        name="Action",
-        description="The action active when using this animation.",
+        name="动作",
+        description="使用该动画时处于活动状态的动作。",
         default="",
         maxlen=1024
     )
     action_slot: IntProperty(
-        name="Action slot",
+        name="动作槽",
         description=(
-            "The handle to the action slot active when using this animation."),
+            "使用该动画时处于活动状态的动作槽的句柄。"),
         default=0,
     )
 
@@ -313,21 +308,22 @@ class MCBLEND_AnimationProperties(PropertyGroup):
 def list_mesh_types_as_blender_enum(self, context):
     '''List mesh types for EnumProperty.'''
     # pylint: disable=unused-argument
-    return [(i.value, i.value, i.value) for i in MeshType]
+    return [
+        (i.value, MESH_TYPE_NAMES[i.value], MESH_TYPE_DESCS[i.value])
+        for i in MeshType]
 
 class MCBLEND_FakeRcMaterialProperties(PropertyGroup):
     '''
     Pattern-material pair for MCBLEND_FakeRcProperties object.
     '''
     pattern: StringProperty(
-        name="Pattern",
+        name="匹配模式",
         description=(
-            "The pattern that matches the name of the bones that should use "
-            "this material"),
+            "与骨骼名称匹配的模式，匹配到的骨骼将使用该材质"),
         default="", maxlen=1024)
     material: StringProperty(
-        name="Material",
-        description="The name of the material used by this render controller",
+        name="材质",
+        description="该渲染控制器使用的材质名称",
         default="",
         maxlen=1024
     )
@@ -338,74 +334,72 @@ class MCBLEND_FakeRcProperties(PropertyGroup):
     generating Minecraft materials.
     '''
     texture: StringProperty(
-        name="Texture",
-        description="The name of the texture used by this render controller",
+        name="贴图",
+        description="该渲染控制器使用的贴图名称",
         default="",
         maxlen=1024
     )
     materials: CollectionProperty(
-        type=MCBLEND_FakeRcMaterialProperties, name='Materials')
+        type=MCBLEND_FakeRcMaterialProperties, name='材质')
 
 class MCBLEND_ObjectProperties(PropertyGroup):
     '''Custom properties of an object.'''
     # ARMATURE PROPERTIES (equivalent of minecraft model)
     model_name: StringProperty(
-        name="Model name",
-        description="The name of the Minecraft model used during exporting",
+        name="模型名称",
+        description="导出时使用的 Minecraft 模型名称",
         default="model",
         maxlen=1024
     )
     texture_template_resolution: IntProperty(
-        name="Template resolution",
+        name="模板分辨率",
         description=(
-            "The number of pixels per single unit of length of the texture "
-            "size"
+            "贴图尺寸中每单位长度对应的像素数"
         ),
         default=1,
         min=1,
         soft_max=5,
     )
     allow_expanding: BoolProperty(
-        name="Allow texture expanding",
+        name="允许扩展贴图",
         description=(
-            "Whether the Automatic UV mapping is allowed to expand the "
-            "texture size"),
+            "自动 UV 映射是否允许扩大贴图尺寸"),
         default=True,
     )
     generate_texture: BoolProperty(
-        name="Generate texture",
+        name="生成贴图",
         description=(
-            "Whether the Automatic UV mapping should generate a texture"
+            "自动 UV 映射是否生成贴图"
         ),
         default=True,
     )
     visible_bounds_offset: FloatVectorProperty(
-        name="Visible bounds offset",
+        name="可见边界偏移",
         description=(
-            "The \"visible_bounds_offset\" property of the Minecraft model"),
+            "Minecraft 模型的 \"visible_bounds_offset\" 属性"),
         default=(0.0, 0.0, 0.0)
     )
     visible_bounds_width: FloatProperty(
-        name="Visible bounds width",
+        name="可见边界宽度",
         description=(
-            "The \"visible_bounds_width\" property of the Minecraft model"),
+            "Minecraft 模型的 \"visible_bounds_width\" 属性"),
         default=1.0
     )
     visible_bounds_height: FloatProperty(
-        name="Visible bounds height",
+        name="可见边界高度",
         description=(
-            "The \"visible_bounds_height\" property of the Minecraft model"),
+            "Minecraft 模型的 \"visible_bounds_height\" 属性"),
         default=1.0
     )
     texture_width: IntProperty(
-        name="Texture width",
-        description="The \"texture_width\" property of the Minecraft model",
+        name="贴图宽度",
+        description="Minecraft 模型的 \"texture_width\" 属性",
         default=64,
         min=1
     )
     texture_height: IntProperty(
-        name="Texture height",
-        description="The \"texture_height\" property of the Minecraft model",
+        name="贴图高度",
+        description="Minecraft 模型的 \"texture_height\" 属性",
         default=64,
         min=1
     )
@@ -420,45 +414,44 @@ class MCBLEND_ObjectProperties(PropertyGroup):
 
     # CUBE PROPERTIES
     mirror: BoolProperty(
-        name="Mirror",
+        name="镜像",
         description=(
-            "The \"mirror\" property of this cube in the Minecraft model"),
+            "该方块在 Minecraft 模型中的 \"mirror\" 属性"),
         default=False,
     )
     uv_group: StringProperty(
-        name="UV group",
+        name="UV 组",
         description=(
-            "The name of the UV group that this cube belongs to"),
+            "该方块所属的 UV 组名称"),
         default="",
         maxlen=1024
     )
     inflate: FloatProperty(
-        name="Inflate",
+        name="膨胀",
         description=(
-            "The \"inflate\" value of this cube in the Minecraft model"),
+            "该方块在 Minecraft 模型中的 \"inflate\" 值"),
         default=0.0
     )
     mesh_type: EnumProperty(
         items=list_mesh_types_as_blender_enum, # type: ignore
-        name='Mesh type')
+        name='网格类型')
     min_uv_size: IntVectorProperty(
-        name="Min UV bound", default=(0, 0, 0), min=0,
+        name="最小 UV 边界", default=(0, 0, 0), min=0,
         description=(
-            "The minimum size of the UV map for this cube for its "
-            "width, height and depth")
+            "该方块 UV 图在宽度、高度、深度方向上的最小尺寸")
     )
     model_origin: EnumProperty(
         items=(
             (
-                ModelOriginType.WORLD.value, ModelOriginType.WORLD.value,
-                'Use the world origin as the model origin'
+                ModelOriginType.WORLD.value, '世界原点',
+                '使用世界原点作为模型原点'
             ),
             (
-                ModelOriginType.ARMATURE.value, ModelOriginType.ARMATURE.value,
-                'Use the armature origin as the model origin'
+                ModelOriginType.ARMATURE.value, '骨架原点',
+                '使用骨架原点作为模型原点'
             ),
         ),
-        name='Model origin',
+        name='模型原点',
         default=ModelOriginType.ARMATURE.value)
 
 class MCBLEND_BoneProperties(PropertyGroup):
@@ -466,10 +459,9 @@ class MCBLEND_BoneProperties(PropertyGroup):
     Custom properties of a bone
     '''
     binding: StringProperty(
-        name="Binding",
+        name="绑定",
         description=(
-            "The \"binding\" property of this bone in the "
-            "Minecraft model"),
+            "该骨骼在 Minecraft 模型中的 \"binding\" 属性"),
         default="",
         maxlen=1024
     )

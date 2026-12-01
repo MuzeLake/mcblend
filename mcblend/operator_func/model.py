@@ -125,7 +125,7 @@ class BoneExport:
         self.mcblend_obj = bone
         # Test if bone is valid input object
         if bone.mctype != MCObjType.BONE:
-            raise ValueError('Input object is not a bone.')
+            raise ValueError('输入对象不是骨骼。')
 
         self.name: str = bone.obj_name
         self.parent: Optional[str] = (
@@ -198,7 +198,7 @@ class BoneExport:
                         rotation=c_rot, inflate=cubeprop.inflate, uv=uv,
                         uv_mirror=uv_mirror, mcblend_obj=cubeprop)
                 except ExporterException as e:
-                    self.warnings.append(f'{e} Skipped.')
+                    self.warnings.append(f'{e} 已跳过。')
                     continue
                 self.cubes.append(cube)
             elif cubeprop.mesh_type is MeshType.POLY_MESH:
@@ -211,8 +211,8 @@ class BoneExport:
                 loops = cubeprop.obj_data.loops  # normals
                 if cubeprop.obj_data.uv_layers.active is None:
                     raise ExporterException(
-                        f'{cubeprop.thisobj.name} - exporting polymesh '
-                        'objects without UV layer is not supported.')
+                        f'{cubeprop.thisobj.name} - 不支持导出没有 UV 层的'
+                        '多边形网格物体。')
                 uv_data = cubeprop.obj_data.uv_layers.active.data  # uv
 
                 inv_bone_matrix = cubeprop.get_local_matrix(thisobj)
@@ -417,14 +417,14 @@ class UvExportFactory:
             mcobj.obj_data.uv_layers.active)
         if layer is None:  # Make sure that UV exists
             raise ExporterException(
-                f'Cube based on Blender object "{mcobj.thisobj.name}": '
-                'missing UV layer.')
+                f'基于 Blender 物体 "{mcobj.thisobj.name}" 的方块：'
+                '缺少 UV 层。')
 
         try:
             polygons = mcobj.cube_polygons()
         except ExporterException as e:
             raise ExporterException(
-                f'Cube based on Blender object "{mcobj.thisobj.name}": {e}'
+                f'基于 Blender 物体 "{mcobj.thisobj.name}" 的方块：{e}'
             ) from e
         try:
             return self._get_standard_cube_uv_export(
@@ -434,8 +434,8 @@ class UvExportFactory:
                 return self._get_per_face_uv_export(polygons, layer)
             except ExporterException as e:
                 raise ExporterException(
-                    'Cube based on Blender object '
-                    f'"{mcobj.thisobj.name}": {e}'
+                    '基于 Blender 物体 '
+                    f'"{mcobj.thisobj.name}" 的方块：{e}'
                 ) from e
 
     def _get_uv(
@@ -570,7 +570,7 @@ class UvExportFactory:
                 CubePolygon.validate_rectangle_uv(crds))
             if not is_valid:
                 raise ExporterException(
-                    f'"{side_name}" face has invalid UV mapping.')
+                    f'"{side_name}" 面的 UV 映射无效。')
 
             left_top = self.blend_to_mc_converter.convert(crds[3])
             right_bottom = self.blend_to_mc_converter.convert(crds[1])

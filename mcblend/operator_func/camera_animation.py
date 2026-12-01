@@ -438,16 +438,14 @@ class CameraAnimationExport:
                 if fov_degrees < 30:
                     fov_degrees = 30
                     self.warnings.append(
-                        f"The FOV at frame {keyframe} is below the minimum "
-                        "value (30 degrees) and has been changed to be "
-                        "within the limit."
+                        f"第 {keyframe} 帧的 FOV 低于最小值（30 度），"
+                        "已调整到允许范围内。"
                     )
                 elif fov_degrees > 110:
                     fov_degrees = 110
                     self.warnings.append(
-                        f"The FOV at frame {keyframe} is above the maximum "
-                        "value (110 degrees) and has been changed to be "
-                        "within the limit."
+                        f"第 {keyframe} 帧的 FOV 高于最大值（110 度），"
+                        "已调整到允许范围内。"
                     )
                 fov_degrees = round(fov_degrees, 2)
                 self.fov_keyframes[keyframe] = (

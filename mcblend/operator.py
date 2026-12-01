@@ -56,10 +56,10 @@ class MCBLEND_OT_ExportModel(  # pyright: ignore[reportIncompatibleMethodOverrid
     '''Operator used for exporting Minecraft models from blender.'''
     # pylint: disable=unused-argument, no-member
     bl_idname = "mcblend.export_model"
-    bl_label = "Export Bedrock Model"
+    bl_label = "导出基岩版模型"
     bl_options = {'REGISTER'}
     bl_description = (
-        "Export selected armature as a Minecraft Bedrock Edition model")
+        "将所选骨架导出为 Minecraft 基岩版模型")
 
     filename_ext = '.json'
 
@@ -109,15 +109,15 @@ class MCBLEND_OT_ExportModel(  # pyright: ignore[reportIncompatibleMethodOverrid
         if warnings_counter > 1:
             self.report(
                 {'WARNING'},
-                f"Model saved in {self.filepath} after exporting with "
-                f"{warnings_counter} warnings. See logs for more details.")
+                f"模型已保存到 {self.filepath}，导出过程中有 "
+                f"{warnings_counter} 条警告。详见日志。")
         elif warnings_counter == 1:
             self.report(
                 {'WARNING'},
-                f"Model saved in {self.filepath} after exporting with 1 "
-                "warning. See logs for more details.")
+                f"模型已保存到 {self.filepath}，导出过程中有 1 条警告。"
+                "详见日志。")
         else:
-            self.report({'INFO'}, f'Model saved in {self.filepath}.')
+            self.report({'INFO'}, f'模型已保存到 {self.filepath}。')
         return {'FINISHED'}
 
 def menu_func_mcblend_export_model(self: Any, context: Context):
@@ -131,11 +131,10 @@ class MCBLEND_OT_ExportAnimation(  # pyright: ignore[reportIncompatibleMethodOve
     '''Operator used for exporting Minecraft animations from blender.'''
     # pylint: disable=unused-argument, no-member
     bl_idname = "mcblend.export_animation"
-    bl_label = "Export Bedrock Animation"
+    bl_label = "导出基岩版动画"
     bl_options = {'REGISTER'}
     bl_description = (
-        "Export the currently active animation of the selected armature as "
-        "a Minecraft Bedrock Edition animation")
+        "将所选骨架当前活动的动画导出为 Minecraft 基岩版动画")
 
     filename_ext = '.json'
 
@@ -184,15 +183,15 @@ class MCBLEND_OT_ExportAnimation(  # pyright: ignore[reportIncompatibleMethodOve
         if warnings_counter > 1:
             self.report(
                 {'WARNING'},
-                f"Animation saved in {filepath} after exporting with "
-                f"{warnings_counter} warnings. See logs for more details.")
+                f"动画已保存到 {filepath}，导出过程中有 "
+                f"{warnings_counter} 条警告。详见日志。")
         elif warnings_counter == 1:
             self.report(
                 {'WARNING'},
-                f"Animation saved in {filepath} after exporting with 1 "
-                "warning. See logs for more details.")
+                f"动画已保存到 {filepath}，导出过程中有 1 条警告。"
+                "详见日志。")
         else:
-            self.report({'INFO'}, f'Animation saved in {filepath}.')
+            self.report({'INFO'}, f'动画已保存到 {filepath}。')
         return {'FINISHED'}
 
 def menu_func_mcblend_export_animation(self: Any, context: Context):
@@ -205,11 +204,10 @@ class MCBLEND_OT_ExportCameraAnimation(Operator, ExportHelper):
     '''Operator used for exporting Minecraft animations from blender.'''
     # pylint: disable=unused-argument, no-member
     bl_idname = "mcblend.export_camera_animation"
-    bl_label = "Export Bedrock Camera Script"
+    bl_label = "导出基岩版相机脚本"
     bl_options = {'REGISTER'}
     bl_description = (
-        "Export the camera animation script for Minecraft Bedrock Edition "
-        "based on the currently active camera.")
+        "根据当前活动的相机，导出 Minecraft 基岩版的相机动画脚本。")
 
     filename_ext = '.js'
 
@@ -245,15 +243,15 @@ class MCBLEND_OT_ExportCameraAnimation(Operator, ExportHelper):
         if warnings_counter > 1:
             self.report(
                 {'WARNING'},
-                f"Camera animation saved in {filepath} after exporting with "
-                f"{warnings_counter} warnings. See logs for more details.")
+                f"相机动画已保存到 {filepath}，导出过程中有 "
+                f"{warnings_counter} 条警告。详见日志。")
         elif warnings_counter == 1:
             self.report(
                 {'WARNING'},
-                f"Camera animation saved in {filepath} after exporting with 1 "
-                "warning. See logs for more details.")
+                f"相机动画已保存到 {filepath}，导出过程中有 1 条警告。"
+                "详见日志。")
         else:
-            self.report({'INFO'}, f'Camera animation saved in {filepath}.')
+            self.report({'INFO'}, f'相机动画已保存到 {filepath}。')
         return {'FINISHED'}
 
 def menu_func_mcblend_export_camera_animation(self: Any, context: Context):
@@ -268,11 +266,10 @@ class MCBLEND_OT_BatchExportAnimation(  # pyright: ignore[reportIncompatibleMeth
     '''Operator used for exporting all Minecraft animations of an armature.'''
     # pylint: disable=unused-argument, no-member
     bl_idname = "mcblend.batch_export_animation"
-    bl_label = "Batch Export Bedrock Animations"
+    bl_label = "批量导出基岩版动画"
     bl_options = {'REGISTER'}
     bl_description = (
-        "Export all animations of the selected armature as Minecraft Bedrock "
-        "Edition animations")
+        "将所选骨架的所有动画导出为 Minecraft 基岩版动画")
 
     filename_ext = '.json'
 
@@ -302,14 +299,14 @@ class MCBLEND_OT_BatchExportAnimation(  # pyright: ignore[reportIncompatibleMeth
     def execute(self, context: Context):
         obj = context.object
         if obj is None or obj.type != 'ARMATURE':
-            self.report({'ERROR'}, "No armature selected")
+            self.report({'ERROR'}, "未选择骨架")
             return {'CANCELLED'}
 
         mcblend_data = get_mcblend(obj)
         animations = mcblend_data.animations
 
         if len(animations) == 0:
-            self.report({'ERROR'}, "No animations to export")
+            self.report({'ERROR'}, "没有可导出的动画")
             return {'CANCELLED'}
 
         # Remember which animation was originally opened
@@ -345,7 +342,7 @@ class MCBLEND_OT_BatchExportAnimation(  # pyright: ignore[reportIncompatibleMeth
             animation_dict, warnings_generator = export_animation(context, old_dict)
             old_dict = animation_dict
             for warning in warnings_generator:
-                self.report({'WARNING'}, f'Animation "{animation.name}": {warning}')
+                self.report({'WARNING'}, f'动画 "{animation.name}"：{warning}')
                 total_warnings_counter += 1
             exported_count += 1
 
@@ -361,22 +358,20 @@ class MCBLEND_OT_BatchExportAnimation(  # pyright: ignore[reportIncompatibleMeth
             if total_warnings_counter > 1:
                 self.report(
                     {'WARNING'},
-                    f'Successfully exported {exported_count} animations to '
-                    f'{filepath} with a total of {total_warnings_counter} '
-                    'warnings. See logs for more details.')
+                    f'已成功导出 {exported_count} 个动画到 {filepath}，'
+                    f'共 {total_warnings_counter} 条警告。详见日志。')
             elif total_warnings_counter == 1:
                 self.report(
                     {'WARNING'},
-                    f'Successfully exported {exported_count} animations to '
-                    f'{filepath} with 1 warning. See logs for more details.')
+                    f'已成功导出 {exported_count} 个动画到 {filepath}，'
+                    '有 1 条警告。详见日志。')
             else:
                 self.report(
                     {'INFO'},
-                    f'Successfully exported {exported_count} animations to '
-                    f'{filepath}.'
+                    f'已成功导出 {exported_count} 个动画到 {filepath}。'
                 )
         else:
-            self.report({'WARNING'}, 'No animations to export.')
+            self.report({'WARNING'}, '没有可导出的动画。')
         return {'FINISHED'}
 
     def invoke(self, context: Context, event: Event):
@@ -398,7 +393,7 @@ class MCBLEND_OT_BatchExportAnimation(  # pyright: ignore[reportIncompatibleMeth
         start = page * 16
         end = min(start + 16, len(animations))
 
-        layout.label(text="Animations to export:")
+        layout.label(text="要导出的动画：")
 
         # Buttons and page counter label only visible if there are pages
         if total_pages > 1:
@@ -412,7 +407,7 @@ class MCBLEND_OT_BatchExportAnimation(  # pyright: ignore[reportIncompatibleMeth
                 # Empty space to keep alignment
                 nav_row.label(text="", icon='BLANK1')
 
-            nav_row.label(text=f"Page {page + 1}/{total_pages}")
+            nav_row.label(text=f"第 {page + 1}/{total_pages} 页")
 
             if page < total_pages - 1:
                 nxt = nav_row.operator(
@@ -445,10 +440,10 @@ class MCBLEND_OT_MapUv(Operator):
     '''
     # pylint: disable=unused-argument, no-member
     bl_idname = "mcblend.map_uv"
-    bl_label = "Automatic UV mapping"
+    bl_label = "自动 UV 映射"
     bl_options = {'REGISTER', 'UNDO', 'INTERNAL'}
     bl_description = (
-        "UV map child cubes of the currently selected armature"
+        "为当前所选骨架的子方块创建 UV 映射"
     )
 
 
@@ -478,12 +473,12 @@ class MCBLEND_OT_MapUv(Operator):
         except NotEnoughTextureSpace:
             self.report(
                 {'ERROR'},
-                "Not enough texture space to create UV mapping.")
+                "贴图空间不足，无法创建 UV 映射。")
             return {'FINISHED'}
         finally:
             context.scene.frame_set(original_frame)
 
-        self.report({'INFO'}, 'UV maps created successfully.')
+        self.report({'INFO'}, 'UV 映射创建成功。')
         return {'FINISHED'}
 
 class MCBLEND_OT_FixUv(Operator):
@@ -494,10 +489,10 @@ class MCBLEND_OT_FixUv(Operator):
     '''
     # pylint: disable=unused-argument, no-member
     bl_idname = "mcblend.fix_uv"
-    bl_label = "Fix invalid UV mapping"
+    bl_label = "修复无效的 UV 映射"
     bl_options = {'REGISTER', 'UNDO'}
     bl_description = (
-        "Fix invalid UV mapping of the child cubes of the selected armature"
+        "修复所选骨架子方块中无效的 UV 映射"
     )
 
     @classmethod
@@ -514,15 +509,15 @@ class MCBLEND_OT_FixUv(Operator):
             if obj.type == 'MESH' and any(x < 0 for x in obj.scale):
                 self.report(
                     {'ERROR'},
-                    "Negative object scale is not supported. "
-                    f"Object: {obj.name}; Frame: 0.")
+                    "不支持负的物体缩放。"
+                    f"物体：{obj.name}；帧：0。")
                 return {'FINISHED'}
         fixed_cubes, fixed_faces = fix_uvs(context)
 
         self.report(
             {'INFO'},
-            'Successfully fixed the UV mapping of selected '
-            f'objects - {fixed_faces} faces of {fixed_cubes} cubes.'
+            '已成功修复所选物体的 UV 映射 - '
+            f'{fixed_cubes} 个方块的 {fixed_faces} 个面。'
         )
         return {'FINISHED'}
 
@@ -531,9 +526,9 @@ class MCBLEND_OT_UvGroup(Operator):
     '''Operator used for adding selected objects to an UV group'''
     # pylint: disable=unused-argument, no-member
     bl_idname = "mcblend.uv_group"
-    bl_label = "Set the UV group"
+    bl_label = "设置 UV 组"
     bl_options = {'UNDO'}
-    bl_description = "Set the UV groups of the selected objects"
+    bl_description = "设置所选物体的 UV 组"
 
     def _list_uv_groups(self, context: Context):
         items = [
@@ -541,7 +536,7 @@ class MCBLEND_OT_UvGroup(Operator):
             for x in get_mcblend_uv_groups(context.scene)]
         return items
     uv_groups_enum: bpy.props.EnumProperty(  # type: ignore
-        items=_list_uv_groups, name="UV Groups")
+        items=_list_uv_groups, name="UV 组")
 
     @classmethod
     def poll(cls, context: Context):
@@ -563,8 +558,8 @@ class MCBLEND_OT_UvGroup(Operator):
                     self.uv_groups_enum)  # type: ignore
         self.report(
             {'INFO'},
-            f'Set UV group of selected objects to '
-            f'{self.uv_groups_enum}.'  # type: ignore
+            f'已将所选物体的 UV 组设置为 '
+            f'{self.uv_groups_enum}。'  # type: ignore
         )
 
         # The object properties display the property edited by this operator
@@ -578,9 +573,9 @@ class MCBLEND_OT_ClearUvGroup(Operator):
     '''Operator used for removing selected objects from their UV groups'''
     # pylint: disable=unused-argument, no-member
     bl_idname = "mcblend.clear_uv_group"
-    bl_label = "Clear UV group"
+    bl_label = "清除 UV 组"
     bl_options = {'UNDO'}
-    bl_description = 'Clear the UV group from the selected objects'
+    bl_description = '清除所选物体的 UV 组'
 
     @classmethod
     def poll(cls, context: Context):
@@ -596,7 +591,7 @@ class MCBLEND_OT_ClearUvGroup(Operator):
         for obj in context.selected_objects:
             if obj.type == 'MESH':
                 get_mcblend(obj).uv_group  = ''
-        self.report({'INFO'}, 'Cleared UV group of selected objects.')
+        self.report({'INFO'}, '已清除所选物体的 UV 组。')
 
         # The object properties display the property edited by this operator
         # redraw it.
@@ -612,20 +607,19 @@ class MCBLEND_OT_SetInflate(Operator):
     '''
     # pylint: disable=unused-argument, no-member
     bl_idname = "mcblend.set_inflate"
-    bl_label = "Inflate"
+    bl_label = "膨胀"
     bl_options = {'REGISTER', 'UNDO'}
     bl_description = (
-        "Set the \"inflate\" property of the selected objects and adjust "
-        "their sizes accordingly"
+        "设置所选物体的 \"inflate\" 属性并相应调整其尺寸"
     )
 
-    inflate_value: FloatProperty(default=0)  # type: ignore
+    inflate_value: FloatProperty(default=0, name='膨胀值')  # type: ignore
     mode: EnumProperty(  # type: ignore
         items=[
-            ('RELATIVE', 'Relative', 'Add or remove to current inflate value'),
-            ('ABSOLUTE', 'Absolute', 'Set the inflate value'),
+            ('RELATIVE', '相对', '在当前膨胀值上增减'),
+            ('ABSOLUTE', '绝对', '直接设置膨胀值'),
         ],
-        name='Mode'
+        name='模式'
     )
 
     @classmethod
@@ -641,7 +635,7 @@ class MCBLEND_OT_SetInflate(Operator):
             if obj.type == 'MESH':
                 break
         else:
-            self.report({'WARNING'}, 'Select at least one mesh to inflate.')
+            self.report({'WARNING'}, '请至少选择一个网格来执行膨胀。')
             return {'CANCELLED'}
         self.inflate_value = 0
         self.mode = 'RELATIVE'
@@ -662,11 +656,10 @@ class MCBLEND_OT_SeparateMeshCubes(Operator):
     '''
     # pylint: disable=unused-argument, no-member
     bl_idname = "mcblend.separate_mesh_cubes"
-    bl_label = "Separate and align cubes"
+    bl_label = "分离并对齐方块"
     bl_options = {'UNDO'}
     bl_description = (
-        "Separate the parts of the selected objects and rotate their bound "
-        "boxes to minimize their sizes"
+        "分离所选物体的各个部分，并旋转其包围盒使其尺寸最小"
     )
 
     @classmethod
@@ -680,10 +673,10 @@ class MCBLEND_OT_SeparateMeshCubes(Operator):
     def execute(self, context: Context):
         edited_objects = separate_mesh_cubes(context)
         if edited_objects == 1:
-            self.report({'INFO'}, "Aligned object orientation to mesh")
+            self.report({'INFO'}, "已将物体朝向对齐到网格")
         else:
             self.report(
-                {'INFO'}, f"Separated mesh into {edited_objects} objects")
+                {'INFO'}, f"已将网格分离为 {edited_objects} 个物体")
         return {'FINISHED'}
 
 # Model Importer
@@ -692,9 +685,9 @@ class MCBLEND_OT_ImportModel(  # pyright: ignore[reportIncompatibleMethodOverrid
     '''Operator used for importing Minecraft models to Blender.'''
     # pylint: disable=unused-argument, no-member
     bl_idname = "mcblend.import_model"
-    bl_label = "Import Bedrock Model"
+    bl_label = "导入基岩版模型"
     bl_options = {'REGISTER', 'UNDO'}
-    bl_description = "Import Minecraft Bedrock edition model from a JSON file"
+    bl_description = "从 JSON 文件导入 Minecraft 基岩版模型"
     # ImportHelper mixin class uses this
     filename_ext = ".json"
     filter_glob: StringProperty(  # type: ignore
@@ -706,7 +699,7 @@ class MCBLEND_OT_ImportModel(  # pyright: ignore[reportIncompatibleMethodOverrid
     geometry_name: StringProperty(  # type: ignore
         default='',
         maxlen=500,
-        name='Geometry name'
+        name='几何体名称'
     )
 
     if TYPE_CHECKING:
@@ -726,14 +719,14 @@ class MCBLEND_OT_ImportModel(  # pyright: ignore[reportIncompatibleMethodOverrid
                     self.report({'WARNING'}, warning)
                     self.report(
                         {'WARNING'},
-                        f"Finished with {len(warnings)} warnings. "
-                        "See logs for more details."
+                        f"已完成，共 {len(warnings)} 条警告。"
+                        "详见日志。"
                     )
             elif len(warnings) == 1:
                 self.report({'WARNING'}, warnings[0])
         except ImporterException as e:
             self.report(
-                {'ERROR'}, f'Invalid model: {e}'
+                {'ERROR'}, f'模型无效：{e}'
             )
         return {'FINISHED'}
 
@@ -822,8 +815,8 @@ class MCBLEND_OT_ListAnimations(Operator):
     Operator used for listing the animations for GUI.
     '''
     bl_idname = "mcblend.list_animations"
-    bl_label = "Select animation"
-    bl_description = "Select the active animation for editing"
+    bl_label = "选择动画"
+    bl_description = "选择要编辑的活动动画"
     bl_options = {'INTERNAL'}
 
     def _list_animations(self, context: Context):
@@ -836,7 +829,7 @@ class MCBLEND_OT_ListAnimations(Operator):
         return items
 
     animations_enum: bpy.props.EnumProperty(  # type: ignore
-        items=_list_animations, name="Animations")
+        items=_list_animations, name="动画")
 
     @classmethod
     def poll(cls, context: Context):
@@ -878,8 +871,8 @@ class MCBLEND_OT_ListAnimations(Operator):
 class MCBLEND_OT_AddAnimation(Operator):
     '''Operator used creating animation settings templates.'''
     bl_idname = "mcblend.add_animation"
-    bl_label = "New animation"
-    bl_description = "Create new Minecraft animation"
+    bl_label = "新建动画"
+    bl_description = "创建新的 Minecraft 动画"
     bl_options = {'UNDO', 'INTERNAL'}
 
     @classmethod
@@ -924,8 +917,8 @@ class MCBLEND_OT_RemoveAnimation(Operator):
     Operator used for loading saved animation templates to the context.
     '''
     bl_idname = "mcblend.remove_animation"
-    bl_label = "Remove this animation"
-    bl_description = "Remove the currently active Minecraft animation"
+    bl_label = "删除此动画"
+    bl_description = "删除当前活动的 Minecraft 动画"
     bl_options = {'UNDO', 'INTERNAL'}
 
     @classmethod
@@ -973,8 +966,8 @@ class MCBLEND_OT_ListUvGroups(Operator):
     Operator that used for listing the UV groups for GUI.
     '''
     bl_idname = "mcblend.list_uv_groups"
-    bl_label = "Select UV group"
-    bl_description = "Select the active UV group for editing"
+    bl_label = "选择 UV 组"
+    bl_description = "选择要编辑的活动 UV 组"
     bl_options = {'INTERNAL'}
 
     def _list_uv_groups(self, context: Context):
@@ -987,7 +980,7 @@ class MCBLEND_OT_ListUvGroups(Operator):
         return items
 
     uv_groups_enum: bpy.props.EnumProperty(  # type: ignore
-        items=_list_uv_groups, name="UV Groups")
+        items=_list_uv_groups, name="UV 组")
 
     def execute(self, context: Context):
         '''
@@ -1002,8 +995,8 @@ class MCBLEND_OT_ListUvGroups(Operator):
 class MCBLEND_OT_AddUvGroup(Operator):
     '''Operator used for creating new UV groups.'''
     bl_idname = "mcblend.add_uv_group"
-    bl_label = "New UV group"
-    bl_description = "New UV group"
+    bl_label = "新建 UV 组"
+    bl_description = "新建 UV 组"
     bl_options = {'UNDO', 'INTERNAL'}
 
     def execute(self, context: Context):
@@ -1034,8 +1027,8 @@ class MCBLEND_OT_AddUvGroup(Operator):
 class MCBLEND_OT_RemoveUvGroup(Operator):
     '''Operator useful for removing UV groups.'''
     bl_idname = "mcblend.remove_uv_group"
-    bl_label = "Delete this UV group"
-    bl_description = "Delete the currently active UV group"
+    bl_label = "删除此 UV 组"
+    bl_description = "删除当前活动的 UV 组"
     bl_options = {'UNDO', 'INTERNAL'}
 
     @classmethod
@@ -1063,9 +1056,9 @@ class MCBLEND_OT_RemoveUvGroup(Operator):
 class MCBLEND_OT_CopyUvGroupSide(Operator):
     '''Operator used for copying sides of UV groups.'''
     bl_idname = "mcblend.copy_uv_group_side"
-    bl_label = "Copy current UV face"
+    bl_label = "复制当前 UV 面"
     bl_description = (
-        "Copy the currently active UV face to another UV group face")
+        "将当前活动的 UV 面复制到另一个 UV 组的面")
     bl_options = {'UNDO', 'INTERNAL'}
 
     def _list_uv_groups(self, context: Context):
@@ -1076,13 +1069,13 @@ class MCBLEND_OT_CopyUvGroupSide(Operator):
         return items
 
     uv_groups_enum: bpy.props.EnumProperty(  # type: ignore
-        items=_list_uv_groups, name="UV Groups")
-    side1: BoolProperty(name='side1')  # type: ignore
-    side2: BoolProperty(name='side2')  # type: ignore
-    side3: BoolProperty(name='side3')  # type: ignore
-    side4: BoolProperty(name='side4')  # type: ignore
-    side5: BoolProperty(name='side5')  # type: ignore
-    side6: BoolProperty(name='side6')  # type: ignore
+        items=_list_uv_groups, name="UV 组")
+    side1: BoolProperty(name='左面')  # type: ignore
+    side2: BoolProperty(name='前面')  # type: ignore
+    side3: BoolProperty(name='右面')  # type: ignore
+    side4: BoolProperty(name='后面')  # type: ignore
+    side5: BoolProperty(name='顶面')  # type: ignore
+    side6: BoolProperty(name='底面')  # type: ignore
 
     def invoke(self, context: Context, event: Event):
         return context.window_manager.invoke_props_dialog(self)
@@ -1173,7 +1166,7 @@ class MCBLEND_OT_CopyUvGroupSide(Operator):
         if self.side6:  # type: ignore
             self._copy_side(
                 context, source_group_id, source_side_id, target_group_id, 5)
-        self.report({'INFO'}, 'Successfully copied UV face.')
+        self.report({'INFO'}, '已成功复制 UV 面。')
         return {'FINISHED'}
 
 # UV Mask (GUI)
@@ -1192,12 +1185,12 @@ def get_active_masks(context: Context):
 class MCBLEND_OT_AddUvMask(Operator):
     '''Operator used for adding UV masks to UV groups.'''
     bl_idname = "mcblend.add_uv_mask"
-    bl_label = "Add mask"
-    bl_description = "Add a new mask to the currently active UV group"
+    bl_label = "添加遮罩"
+    bl_description = "向当前活动的 UV 组添加新遮罩"
     bl_options = {'UNDO', 'INTERNAL'}
 
     mask_type: EnumProperty(  # type: ignore
-        items=list_mask_types_as_blender_enum, name='Mask type'
+        items=list_mask_types_as_blender_enum, name='遮罩类型'
     )
 
     @classmethod
@@ -1217,8 +1210,8 @@ class MCBLEND_OT_AddUvMask(Operator):
 class MCBLEND_OT_RemoveUvMask(Operator):
     '''Operator used for removing UV masks from UV groups.'''
     bl_idname = "mcblend.remove_uv_mask"
-    bl_label = "Remove this mask"
-    bl_description = "Remove this mask from the UV group"
+    bl_label = "删除此遮罩"
+    bl_description = "从 UV 组中删除此遮罩"
     bl_options = {'UNDO', 'INTERNAL'}
 
     target: IntProperty()  # type: ignore
@@ -1237,8 +1230,8 @@ class MCBLEND_OT_RemoveUvMask(Operator):
 class MCBLEND_OT_MoveUvMask(Operator):
     '''Operator used for changing the order of UV masks in UV groups.'''
     bl_idname = "mcblend.move_uv_mask"
-    bl_label = "Move this UV mask"
-    bl_description = "Change the order of masks in the UV group"
+    bl_label = "移动此 UV 遮罩"
+    bl_description = "调整遮罩在 UV 组中的顺序"
     bl_options = {'UNDO', 'INTERNAL'}
 
     move_from: IntProperty()  # type: ignore
@@ -1259,8 +1252,8 @@ class MCBLEND_OT_MoveUvMask(Operator):
 class MCBLEND_OT_AddUvMaskColor(Operator):
     '''Operator used for adding colors to UV masks.'''
     bl_idname = "mcblend.add_uv_mask_color"
-    bl_label = "Add color"
-    bl_description = "Add a new color to the UV mask"
+    bl_label = "添加颜色"
+    bl_description = "向 UV 遮罩添加新颜色"
     bl_options = {'UNDO', 'INTERNAL'}
 
     mask_index: IntProperty()  # type: ignore
@@ -1280,8 +1273,8 @@ class MCBLEND_OT_AddUvMaskColor(Operator):
 class MCBLEND_OT_RemoveUvMaskColor(Operator):
     '''Operator used for removing colors from UV masks.'''
     bl_idname = "mcblend.remove_uv_mask_color"
-    bl_label = "Remove color"
-    bl_description = "Remove the color from the UV mask"
+    bl_label = "删除颜色"
+    bl_description = "从 UV 遮罩中删除该颜色"
     bl_options = {'UNDO', 'INTERNAL'}
 
     mask_index: IntProperty()  # type: ignore
@@ -1303,8 +1296,8 @@ class MCBLEND_OT_RemoveUvMaskColor(Operator):
 class MCBLEND_OT_MoveUvMaskColor(Operator):
     '''Operator used for changing the order of the colors in UV masks.'''
     bl_idname = "mcblend.move_uv_mask_color"
-    bl_label = "Move this color"
-    bl_description = "Change the order of colors in the UV mask"
+    bl_label = "移动此颜色"
+    bl_description = "调整颜色在 UV 遮罩中的顺序"
     bl_options = {'UNDO', 'INTERNAL'}
 
     mask_index: IntProperty()  # type: ignore
@@ -1327,8 +1320,8 @@ class MCBLEND_OT_MoveUvMaskColor(Operator):
 class MCBLEND_OT_AddUvMaskStripe(Operator):
     '''Operator used for adding stripes to UV masks.'''
     bl_idname = "mcblend.add_uv_mask_stripe"
-    bl_label = "Add strip"
-    bl_description = "Add a new strip to the UV mask"
+    bl_label = "添加条纹"
+    bl_description = "向 UV 遮罩添加新条纹"
     bl_options = {'UNDO', 'INTERNAL'}
 
     mask_index: IntProperty()  # type: ignore
@@ -1348,8 +1341,8 @@ class MCBLEND_OT_AddUvMaskStripe(Operator):
 class MCBLEND_OT_RemoveUvMaskStripe(Operator):
     '''Operator used for removing UV masks from UV groups.'''
     bl_idname = "mcblend.remove_uv_mask_stripe"
-    bl_label = "Remove strip"
-    bl_description = "Remove the strip from the UV mask"
+    bl_label = "删除条纹"
+    bl_description = "从 UV 遮罩中删除该条纹"
     bl_options = {'UNDO', 'INTERNAL'}
 
     mask_index: IntProperty()  # type: ignore
@@ -1371,8 +1364,8 @@ class MCBLEND_OT_RemoveUvMaskStripe(Operator):
 class MCBLEND_OT_MoveUvMaskStripe(Operator):
     '''Operator used for changing the order of the stripes in UV groups.'''
     bl_idname = "mcblend.move_uv_mask_stripe"
-    bl_label = "Move this strip"
-    bl_description = "Change the order of strips in the UV mask"
+    bl_label = "移动此条纹"
+    bl_description = "调整条纹在 UV 遮罩中的顺序"
     bl_options = {'UNDO', 'INTERNAL'}
 
     mask_index: IntProperty()  # type: ignore
@@ -1397,8 +1390,8 @@ class MCBLEND_OT_ExportUvGroup(  # pyright: ignore[reportIncompatibleMethodOverr
     '''Operator used for exporting active UV group from Blender.'''
     # pylint: disable=unused-argument, no-member
     bl_idname = "mcblend.export_uv_group"
-    bl_label = "Export UV group"
-    bl_description = "Exports the currently active UV group"
+    bl_label = "导出 UV 组"
+    bl_description = "导出当前活动的 UV 组"
     bl_options = {'REGISTER', 'INTERNAL'}
 
     filename_ext = '.json'
@@ -1422,7 +1415,7 @@ class MCBLEND_OT_ExportUvGroup(  # pyright: ignore[reportIncompatibleMethodOverr
 
         with open(self.filepath, 'w', encoding='utf8') as f:
             json.dump(uv_group.json(), f, cls=CompactEncoder)
-        self.report({'INFO'}, f'UV group saved in {self.filepath}.')
+        self.report({'INFO'}, f'UV 组已保存到 {self.filepath}。')
         return {'FINISHED'}
 
 # UV Mask exporter
@@ -1431,8 +1424,8 @@ class MCBLEND_OT_ImportUvGroup(  # pyright: ignore[reportIncompatibleMethodOverr
     '''Operator used for importing UV groups to Blender.'''
     # pylint: disable=unused-argument, no-member, too-many-boolean-expressions
     bl_idname = "mcblend.import_uv_group"
-    bl_label = "Import UV group"
-    bl_description = "Import an UV group from JSON file"
+    bl_label = "导入 UV 组"
+    bl_description = "从 JSON 文件导入 UV 组"
     bl_options = {'REGISTER', 'INTERNAL'}
     # ImportHelper mixin class uses this
     filename_ext = ".json"
@@ -1451,13 +1444,13 @@ class MCBLEND_OT_ImportUvGroup(  # pyright: ignore[reportIncompatibleMethodOverr
         loading_warning: Optional[str] = None
         if "mask_type" not in mask_data:
             return (
-                "Some of the masks are missing the 'mask_type' definition.")
+                "部分遮罩缺少 'mask_type' 定义。")
         mask_type = mask_data["mask_type"]
         if not isinstance(mask_type, str):
             return  (
-                f"Mask type property must be a string not a {type(mask_type)}")
+                f"mask_type 属性必须是字符串，而不是 {type(mask_type)}")
         if mask_type not in [m.value for m in UvMaskTypes]:
-            return f'Unknown mask type: {mask_type}'
+            return f'未知的遮罩类型：{mask_type}'
         mask=side.add()
         mask.mask_type = mask_type
 
@@ -1474,18 +1467,18 @@ class MCBLEND_OT_ImportUvGroup(  # pyright: ignore[reportIncompatibleMethodOverr
                     mask.relative_boundaries = relative_boundaries
                 else:
                     loading_warning = (
-                        '"relative_boundaries" property must be a boolean')
+                        '"relative_boundaries" 属性必须是布尔值')
         if mask_type == UvMaskTypes.MIX_MASK.value:
             if 'mode' in mask_data:
                 mode = mask_data['mode']
                 if mode not in [m.value for m in MixMaskMode]:
-                    loading_warning=f'Unknown mode {mode}'
+                    loading_warning=f'未知的混合方式：{mode}'
                 else:
                     mask.mode = mode
             if 'children' in mask_data:
                 children = mask_data['children']
                 if not isinstance(children, int):
-                    loading_warning = 'Children property must be an integer'
+                    loading_warning = 'children 属性必须是整数'
                 else:
                     mask.children = mask_data['children']
         if mask_type == UvMaskTypes.COLOR_PALLETTE_MASK.value:
@@ -1493,7 +1486,7 @@ class MCBLEND_OT_ImportUvGroup(  # pyright: ignore[reportIncompatibleMethodOverr
                 colors = mask_data['colors']
                 if not isinstance(colors, list):
                     loading_warning = (
-                        'Colors property must be a list of lists of floats')
+                        'colors 属性必须是浮点数列表组成的列表')
                 else:
                     colors = cast(List[Any], colors)
                     for color_data in colors:
@@ -1501,8 +1494,7 @@ class MCBLEND_OT_ImportUvGroup(  # pyright: ignore[reportIncompatibleMethodOverr
                                 not isinstance(color_data, list) or
                                 len(color_data) != 3):  # type: ignore
                             loading_warning = (
-                                'Every color on colors list should be '
-                                'a list of floats.')
+                                'colors 列表中的每个颜色都必须是浮点数列表。')
                             continue
                         is_color = True
                         color_data = cast(List[Any], color_data)
@@ -1510,8 +1502,7 @@ class MCBLEND_OT_ImportUvGroup(  # pyright: ignore[reportIncompatibleMethodOverr
                             if not isinstance(value_data, (float, int)):
                                 is_color = False
                                 loading_warning =(
-                                    'All values of color must be '
-                                    'floats in range 0.0-1.0')
+                                    '颜色的所有分量都必须是 0.0-1.0 范围内的浮点数')
                                 break
                         if is_color:
                             color = mask.colors.add()
@@ -1519,13 +1510,13 @@ class MCBLEND_OT_ImportUvGroup(  # pyright: ignore[reportIncompatibleMethodOverr
             if 'interpolate' in mask_data:
                 interpolate = mask_data['interpolate']
                 if not isinstance(interpolate, bool):
-                    loading_warning = 'Interpolate property must be a boolean'
+                    loading_warning = 'interpolate 属性必须是布尔值'
                 else:
                     mask.interpolate = interpolate
             if 'normalize' in mask_data:
                 normalize = mask_data['normalize']
                 if not isinstance(normalize, bool):
-                    loading_warning = 'Normalize property must be a boolean'
+                    loading_warning = 'normalize 属性必须是布尔值'
                 else:
                     mask.normalize = normalize
         if mask_type in [
@@ -1543,8 +1534,8 @@ class MCBLEND_OT_ImportUvGroup(  # pyright: ignore[reportIncompatibleMethodOverr
                         mask.p1_relative = mask_data['p1']  # type: ignore
                     else:
                         loading_warning = (
-                            '"p1" property must be a float in range 0.0 to '
-                            '1.0 if "relative_boundaries" are True')
+                            '"p1" 属性在 "relative_boundaries" 为 True 时'
+                            '必须是 0.0 到 1.0 之间的浮点数')
                 if 'p2' in mask_data:
                     if (
                             isinstance(mask_data['p2'], list) and
@@ -1556,8 +1547,8 @@ class MCBLEND_OT_ImportUvGroup(  # pyright: ignore[reportIncompatibleMethodOverr
                         mask.p2_relative = mask_data['p2']  # type: ignore
                     else:
                         loading_warning = (
-                            '"p2" property must be a float in range 0.0 to '
-                            '1.0 if "relative_boundaries" are True')
+                            '"p2" 属性在 "relative_boundaries" 为 True 时'
+                            '必须是 0.0 到 1.0 之间的浮点数')
             else:
                 if 'p1' in mask_data:
                     if (
@@ -1568,8 +1559,8 @@ class MCBLEND_OT_ImportUvGroup(  # pyright: ignore[reportIncompatibleMethodOverr
                         mask.p1 = mask_data['p1']  # type: ignore
                     else:
                         loading_warning = (
-                            '"p1" property must be an integer if '
-                            '"relative_boundaries" are False')
+                            '"p1" 属性在 "relative_boundaries" 为 False 时'
+                            '必须是整数')
                 if 'p2' in mask_data:
                     if (
                             isinstance(mask_data['p2'], list) and
@@ -1579,20 +1570,19 @@ class MCBLEND_OT_ImportUvGroup(  # pyright: ignore[reportIncompatibleMethodOverr
                         mask.p2 = mask_data['p2']  # type: ignore
                     else:
                         loading_warning = (
-                            '"p2" property must be an integer if '
-                            '"relative_boundaries" are False')
+                            '"p2" 属性在 "relative_boundaries" 为 False 时'
+                            '必须是整数')
         if mask_type in [
                 UvMaskTypes.GRADIENT_MASK.value, UvMaskTypes.STRIPES_MASK.value]:
             if 'stripes' in mask_data:
                 stripes = mask_data['stripes']
                 if not isinstance(stripes, list):
-                    loading_warning = '"stripes" property must be a list.'
+                    loading_warning = '"stripes" 属性必须是列表。'
                 else:
                     for stripe_data in stripes:  # type: ignore
                         if not isinstance(stripe_data, dict):
                             loading_warning = (
-                                'Every stripe in the stripes list must be an '
-                                'object')
+                                'stripes 列表中的每个条纹都必须是对象')
                             continue
                         stripe = mask.stripes.add()
                         if 'width' in stripe_data:
@@ -1604,23 +1594,22 @@ class MCBLEND_OT_ImportUvGroup(  # pyright: ignore[reportIncompatibleMethodOverr
                                     stripe.width_relative = width
                                 else:
                                     loading_warning = (
-                                        "Stripe width must be a float in "
-                                        "range 0.0 to 1.0 if "
-                                        "relative_boundaries is True")
+                                        '"relative_boundaries" 为 True 时，'
+                                        '条纹宽度必须是 0.0 到 1.0 之间的浮点数')
                             else:
                                 if isinstance(width, int):
                                     stripe.width = width
                                 else:
                                     loading_warning = (
-                                        "Stripe width must be an integer if "
-                                        "relative_boundaries is True")
+                                        '"relative_boundaries" 为 True 时，'
+                                        '条纹宽度必须是整数')
                         if 'strength' in stripe_data:
                             strength = stripe_data['strength']  # type: ignore
                             if isinstance(strength, (float, int)):
                                 stripe.strength = strength
                             else:
                                 loading_warning = (
-                                    'Stripe strength must be a float.')
+                                    '条纹强度必须是浮点数。')
         if mask_type in [
                 UvMaskTypes.GRADIENT_MASK.value, UvMaskTypes.ELLIPSE_MASK.value,
                 UvMaskTypes.RECTANGLE_MASK.value, UvMaskTypes.MIX_MASK.value,
@@ -1630,7 +1619,7 @@ class MCBLEND_OT_ImportUvGroup(  # pyright: ignore[reportIncompatibleMethodOverr
                 if isinstance(expotent, (float, int)):
                     mask.expotent = mask_data['expotent']
                 else:
-                    loading_warning = 'Expotent property must be a float.'
+                    loading_warning = 'expotent 属性必须是浮点数。'
         if mask_type in [
                 UvMaskTypes.ELLIPSE_MASK.value,
                 UvMaskTypes.RECTANGLE_MASK.value, UvMaskTypes.MIX_MASK.value,
@@ -1646,8 +1635,8 @@ class MCBLEND_OT_ImportUvGroup(  # pyright: ignore[reportIncompatibleMethodOverr
                     mask.strength = mask_data['strength']
                 else:
                     loading_warning = (
-                        '"strength" property must be a list of '
-                        'two floats in range 0.0 to 1.0.')
+                        '"strength" 属性必须是两个 0.0 到 1.0 之间的'
+                        '浮点数组成的列表。')
         if mask_type in [
                 UvMaskTypes.ELLIPSE_MASK.value,
                 UvMaskTypes.RECTANGLE_MASK.value]:
@@ -1656,27 +1645,27 @@ class MCBLEND_OT_ImportUvGroup(  # pyright: ignore[reportIncompatibleMethodOverr
                     hard_edge = mask_data['hard_edge']
                     mask.hard_edge = hard_edge
                 else:
-                    loading_warning = '"hard_edge" property must be a boolean'
+                    loading_warning = '"hard_edge" 属性必须是布尔值'
         if mask_type == UvMaskTypes.STRIPES_MASK.value:
             if 'horizontal' in mask_data:
                 if isinstance(mask_data['horizontal'], bool):
                     horizontal = mask_data['horizontal']
                     mask.horizontal = horizontal
                 else:
-                    loading_warning = '"horizontal" property must be a boolean'
+                    loading_warning = '"horizontal" 属性必须是布尔值'
         if mask_type == UvMaskTypes.RANDOM_MASK.value:
             if 'use_seed' in mask_data:
                 if isinstance(mask_data['use_seed'], bool):
                     use_seed = mask_data['use_seed']
                     mask.use_seed = use_seed
                 else:
-                    loading_warning = '"use_seed" property must be a boolean'
+                    loading_warning = '"use_seed" 属性必须是布尔值'
             if 'seed' in mask_data:
                 seed = mask_data['seed']
                 if isinstance(seed, int):
                     mask.seed = mask_data['seed']
                 else:
-                    loading_warning = '"seed" property must be an interger.'
+                    loading_warning = '"seed" 属性必须是整数。'
         if mask_type == UvMaskTypes.COLOR_MASK.value:
             if 'color' in mask_data:
                 color_data = mask_data['color']
@@ -1684,16 +1673,14 @@ class MCBLEND_OT_ImportUvGroup(  # pyright: ignore[reportIncompatibleMethodOverr
                         not isinstance(color_data, list) or
                         len(color_data) != 3):  # type: ignore
                     loading_warning = (
-                        'Every color on colors list should be '
-                        'a list of floats.')
+                        'colors 列表中的每个颜色都必须是浮点数列表。')
                 else:
                     is_color = True
                     for value_data in color_data:  # type: ignore
                         if not isinstance(value_data, (float, int)):
                             is_color = False
                             loading_warning =(
-                                'All values of color must be '
-                                'floats in range 0.0-1.0')
+                                '颜色的所有分量都必须是 0.0-1.0 范围内的浮点数')
                             break
                     if is_color:
                         mask.color.color = cast(Vector3d, color_data)
@@ -1721,10 +1708,10 @@ class MCBLEND_OT_ImportUvGroup(  # pyright: ignore[reportIncompatibleMethodOverr
                 data: Dict[str, Any] = json.load(f, cls=JSONCDecoder)
             version = data['version']
             if version != 1:
-                self.report({'ERROR'}, "Unknown UV group version.")
+                self.report({'ERROR'}, "未知的 UV 组版本。")
                 return {'CANCELLED'}
         except (KeyError, TypeError, JSONDecodeError):
-            self.report({'ERROR'}, "Unable to to read the UV group data.")
+            self.report({'ERROR'}, "无法读取 UV 组数据。")
             return {'CANCELLED'}
 
         # Create new UV group
@@ -1768,8 +1755,8 @@ class MCBLEND_OT_ImportUvGroup(  # pyright: ignore[reportIncompatibleMethodOverr
 class MCBLEND_OT_AddEvent(Operator):
     '''Operator used for adding events to scene.'''
     bl_idname = "mcblend.add_event"
-    bl_label = "New event"
-    bl_description = "Create a new event"
+    bl_label = "新建事件"
+    bl_description = "创建一个新事件"
     bl_options = {'UNDO', 'INTERNAL'}
 
     def execute(self, context: Context):
@@ -1780,8 +1767,8 @@ class MCBLEND_OT_AddEvent(Operator):
 class MCBLEND_OT_RemoveEvent(Operator):
     '''Operator used for removing events.'''
     bl_idname = "mcblend.remove_event"
-    bl_label = "Delete this event"
-    bl_description = "Delete the currently active event"
+    bl_label = "删除此事件"
+    bl_description = "删除当前活动的事件"
     bl_options = {'UNDO', 'INTERNAL'}
 
     @classmethod
@@ -1806,12 +1793,12 @@ class MCBLEND_OT_RemoveEvent(Operator):
 class MCBLEND_OT_AddEffect(Operator):
     '''Operator used for adding effects to events.'''
     bl_idname = "mcblend.add_effect"
-    bl_label = "Add effect"
-    bl_description = "Add a new effect to the currently active event"
+    bl_label = "添加效果"
+    bl_description = "向当前活动的事件添加新效果"
     bl_options = {'UNDO', 'INTERNAL'}
 
     effect_type: EnumProperty(  # type: ignore
-        items=list_effect_types_as_blender_enum, name='Effect type'
+        items=list_effect_types_as_blender_enum, name='效果类型'
     )
 
     @classmethod
@@ -1834,8 +1821,8 @@ class MCBLEND_OT_AddEffect(Operator):
 class MCBLEND_OT_RemoveEffect(Operator):
     '''Operator used for removeing effects effects from events.'''
     bl_idname = "mcblend.remove_effect"
-    bl_label = "Remove effect"
-    bl_description = "Remove the effect from the currently active event"
+    bl_label = "删除效果"
+    bl_description = "从当前活动的事件中删除该效果"
     bl_options = {'UNDO', 'INTERNAL'}
 
     effect_index: IntProperty()  # type: ignore
@@ -1866,8 +1853,8 @@ class MCBLEND_OT_LoadRp(  # pyright: ignore[reportIncompatibleMethodOverride]
     '''Imports entity form Minecraft project into blender'''
     # pylint: disable=unused-argument, no-member
     bl_idname = "mcblend.load_rp"
-    bl_label = "Load Resource Pack"
-    bl_description = "Loads a resource pack to the project"
+    bl_label = "加载资源包"
+    bl_description = "将资源包加载到项目中"
     bl_options = {'REGISTER'}
 
     filter_glob: StringProperty(  # type: ignore
@@ -1884,8 +1871,8 @@ class MCBLEND_OT_LoadRp(  # pyright: ignore[reportIncompatibleMethodOverride]
 class MCBLEND_OT_UnloadRps(Operator):
     '''Unloads all resource packs from the database'''
     bl_idname = "mcblend.unload_rps"
-    bl_label = "Unload Resource Packs"
-    bl_description = "Unloads all resource packs from the project"
+    bl_label = "卸载资源包"
+    bl_description = "从项目中卸载所有资源包"
     bl_options = {'REGISTER'}
 
 
@@ -1901,8 +1888,8 @@ class MCBLEND_OT_LoadDatabase(  # pyright: ignore[reportIncompatibleMethodOverri
     '''Loads SQLite database with resource pack data.'''
     # pylit: disable=unused-argument, no-member
     bl_idname = "mcblend.load_database"
-    bl_label = "Load database"
-    bl_description = "Loads the SQLite database with a resource pack data"
+    bl_label = "加载数据库"
+    bl_description = "加载含资源包数据的 SQLite 数据库"
     bl_options = {'REGISTER'}
 
     filter_glob: StringProperty(  # type: ignore
@@ -1915,7 +1902,7 @@ class MCBLEND_OT_LoadDatabase(  # pyright: ignore[reportIncompatibleMethodOverri
         filepath: str
 
     def execute(self, context: Context):
-        self.report({'INFO'}, f"Loading database from {self.filepath}")
+        self.report({'INFO'}, f"正在从 {self.filepath} 加载数据库")
         return {'FINISHED'}
 
 class MCBLEND_OT_SaveDatabase(  # pyright: ignore[reportIncompatibleMethodOverride]
@@ -1923,8 +1910,8 @@ class MCBLEND_OT_SaveDatabase(  # pyright: ignore[reportIncompatibleMethodOverri
     '''Saves SQLite database with resource packs data.'''
     # pylint: disable=unused-argument, no-member
     bl_idname = "mcblend.save_database"
-    bl_label = "Save database"
-    bl_description = "Saves the SQLite database with resource packs data"
+    bl_label = "保存数据库"
+    bl_description = "保存含资源包数据的 SQLite 数据库"
     bl_options = {'REGISTER'}
 
     filename_ext = ".db"
@@ -1933,15 +1920,15 @@ class MCBLEND_OT_SaveDatabase(  # pyright: ignore[reportIncompatibleMethodOverri
         filepath: str
 
     def execute(self, context: Context):
-        self.report({'INFO'}, f"Saving database to {self.filepath}")
+        self.report({'INFO'}, f"正在保存数据库到 {self.filepath}")
         return {'FINISHED'}
 
 class MCBLEND_OT_ImportRpEntity(Operator):
     '''Imports entity form Minecraft project into blender'''
     # pylint: disable=unused-argument, no-member
     bl_idname = "mcblend.import_rp_entity"
-    bl_label = "Import entity from project"
-    bl_description = "Import an entity from the resource pack"
+    bl_label = "从项目导入实体"
+    bl_description = "从资源包导入实体"
     bl_options = {'UNDO', 'INTERNAL'}
 
     @classmethod
@@ -1958,14 +1945,14 @@ class MCBLEND_OT_ImportRpEntity(Operator):
                     self.report({'WARNING'}, warning)
                     self.report(
                         {'WARNING'},
-                        f"Finished with {len(warnings)} warnings. "
-                        "See logs for more details."
+                        f"已完成，共 {len(warnings)} 条警告。"
+                        "详见日志。"
                     )
             elif len(warnings) == 1:
                 self.report({'WARNING'}, warnings[0])
         except ImporterException as e:
             self.report(
-                {'ERROR'}, f'Invalid model: {e}'
+                {'ERROR'}, f'模型无效：{e}'
             )
         return {'FINISHED'}
 
@@ -1973,8 +1960,8 @@ class MCBLEND_OT_ImportAttachable(Operator):
     '''Imports attachable form Minecraft project into blender'''
     # pylint: disable=unused-argument, no-member
     bl_idname = "mcblend.import_attachable"
-    bl_label = "Import attachable from project"
-    bl_description = "Import an attachable from the resource pack"
+    bl_label = "从项目导入附件"
+    bl_description = "从资源包导入附件"
     bl_options = {'UNDO', 'INTERNAL'}
 
     @classmethod
@@ -1991,14 +1978,14 @@ class MCBLEND_OT_ImportAttachable(Operator):
                     self.report({'WARNING'}, warning)
                     self.report(
                         {'WARNING'},
-                        f"Finished with {len(warnings)} warnings. "
-                        "See logs for more details."
+                        f"已完成，共 {len(warnings)} 条警告。"
+                        "详见日志。"
                     )
             elif len(warnings) == 1:
                 self.report({'WARNING'}, warnings[0])
         except ImporterException as e:
             self.report(
-                {'ERROR'}, f'Invalid model: {e}'
+                {'ERROR'}, f'模型无效：{e}'
             )
         return {'FINISHED'}
 
@@ -2006,8 +1993,8 @@ class MCBLEND_OT_ImportAttachable(Operator):
 class MCBLEND_OT_AddFakeRc(Operator):
     '''Adds new render controller to active model (armature).'''
     bl_idname = "mcblend.add_fake_rc"
-    bl_label = "Add render controller"
-    bl_description = "Create a new render controller for the entity"
+    bl_label = "添加渲染控制器"
+    bl_description = "为实体创建新的渲染控制器"
     bl_options = {'UNDO', 'INTERNAL'}
 
     @classmethod
@@ -2030,8 +2017,8 @@ class MCBLEND_OT_AddFakeRc(Operator):
 class MCBLEND_OT_RemoveFakeRc(Operator):
     '''Removes render controller from active model (armature).'''
     bl_idname = "mcblend.remove_fake_rc"
-    bl_label = "Remove render controller"
-    bl_description = "Remove this render controller from the entity"
+    bl_label = "删除渲染控制器"
+    bl_description = "从实体中删除此渲染控制器"
     bl_options = {'UNDO', 'INTERNAL'}
 
     rc_index: IntProperty()  # type: ignore
@@ -2053,8 +2040,8 @@ class MCBLEND_OT_RemoveFakeRc(Operator):
 class MCBLEND_OT_MoveFakeRc(Operator):
     '''Moves render controller in active to a different spot on the list.'''
     bl_idname = "mcblend.move_fake_rc"
-    bl_label = "Move render controller"
-    bl_description = "Change the order of render controllers in this entity"
+    bl_label = "移动渲染控制器"
+    bl_description = "调整渲染控制器在该实体中的顺序"
 
     bl_options = {'UNDO', 'INTERNAL'}
 
@@ -2083,9 +2070,9 @@ class MCBLEND_OT_MoveFakeRc(Operator):
 class MCBLEND_OT_FakeRcSelectTexture(Operator):
     '''Selects the name of the texture for render controller of a model.'''
     bl_idname = "mcblend.fake_rc_select_texture"
-    bl_label = "Select texture by name"
+    bl_label = "按名称选择贴图"
     bl_description = (
-        "Select the texture used by the entity using the name of the texture")
+        "通过贴图名称选择实体使用的贴图")
     bl_options = {'UNDO', 'INTERNAL'}
 
     rc_index: IntProperty(options={'HIDDEN'})  # type: ignore
@@ -2098,7 +2085,7 @@ class MCBLEND_OT_FakeRcSelectTexture(Operator):
             for x in bpy.data.images]
         return items
     image: bpy.props.EnumProperty(  # type: ignore
-        items=list_images, name="Image")
+        items=list_images, name="图像")
 
     def invoke(self, context: Context, event: Event):
         return context.window_manager.invoke_props_dialog(self)
@@ -2123,9 +2110,9 @@ class MCBLEND_OT_FakeRcOpenTexture(  # pyright: ignore[reportIncompatibleMethodO
         Operator, ImportHelper):
     '''Opens a texture from a file for render controller of a model.'''
     bl_idname = "mcblend.fake_rc_open_texture"
-    bl_label = "Open texture"
+    bl_label = "打开贴图"
     bl_description = (
-        "Load a texture from a file and assign it to the render controller")
+        "从文件加载贴图并分配给渲染控制器")
     bl_options = {'UNDO', 'INTERNAL'}
 
     filename_ext = ".png"
@@ -2170,8 +2157,8 @@ class MCBLEND_OT_AddFakeRcMaterial(Operator):
     Adds new material to active render controller of active model (armature)
     '''
     bl_idname = "mcblend.add_fake_rc_material"
-    bl_label = "Add material"
-    bl_description = "Add new material to this render controller"
+    bl_label = "添加材质"
+    bl_description = "向此渲染控制器添加新材质"
     bl_options = {'UNDO', 'INTERNAL'}
 
     rc_index: IntProperty()  # type: ignore
@@ -2198,8 +2185,8 @@ class MCBLEND_OT_RemoveFakeRcMaterial(Operator):
     Removes material from active render controller of active model (armature).
     '''
     bl_idname = "mcblend.remove_fake_rc_material"
-    bl_label = "Remove material"
-    bl_description = "Remove this material from this render controller"
+    bl_label = "删除材质"
+    bl_description = "从此渲染控制器中删除该材质"
     bl_options = {'UNDO', 'INTERNAL'}
 
     rc_index: IntProperty()  # type: ignore
@@ -2228,9 +2215,9 @@ class MCBLEND_OT_MoveFakeRcMaterial(Operator):
     different spot on the list.
     '''
     bl_idname = "mcblend.move_fake_rc_material"
-    bl_label = "Move material"
+    bl_label = "移动材质"
     bl_description = (
-        "Change the order of the materials in the render controller")
+        "调整材质在渲染控制器中的顺序")
     bl_options = {'UNDO', 'INTERNAL'}
 
     rc_index: IntProperty()  # type: ignore
@@ -2258,12 +2245,12 @@ class MCBLEND_OT_MoveFakeRcMaterial(Operator):
 class MCBLEND_OT_FakeRcSMaterailSelectTemplate(Operator):
     '''Selects the material type.'''
     bl_idname = "mcblend.fake_rc_material_select_template"
-    bl_label = "Select material"
-    bl_description = "Select the material used by this render controller"
+    bl_label = "选择材质"
+    bl_description = "选择该渲染控制器使用的材质"
     bl_options = {'UNDO', 'INTERNAL'}
 
     material: bpy.props.EnumProperty(  # type: ignore
-        items=[(i, i, i) for i in MATERIALS_MAP], name="Material")
+        items=[(i, i, i) for i in MATERIALS_MAP], name="材质")
 
     rc_index: IntProperty(options={'HIDDEN'})  # type: ignore
     material_index: IntProperty(options={'HIDDEN'})  # type: ignore
@@ -2294,9 +2281,9 @@ class MCBLEND_OT_FakeRcSMaterailSelectTemplate(Operator):
 class MCBLEND_OT_FakeRcApplyMaterials(Operator):
     '''Applies the materials to the model'''
     bl_idname = "mcblend.fake_rc_apply_materials"
-    bl_label = "Apply materials"
+    bl_label = "应用材质"
     bl_description = (
-        "Apply the render controllers to create materials for the model")
+        "应用渲染控制器为模型创建材质")
     bl_options = {'UNDO', 'INTERNAL'}
 
     @classmethod
@@ -2315,10 +2302,10 @@ class MCBLEND_OT_PreparePhysicsSimulation(Operator):
     '''Operator used for adding objects used for rigid body simulation.'''
     # pylint: disable=unused-argument, no-member
     bl_idname = "mcblend.prepare_physics_simulation"
-    bl_label = "Prepare physics simulation"
+    bl_label = "准备物理模拟"
     bl_options = {'REGISTER'}
     bl_description = (
-        "Create objects used for the rigid body simulation")
+        "创建用于刚体模拟的物体")
 
     @classmethod
     def poll(cls, context: Context):
@@ -2341,17 +2328,16 @@ class MCBLEND_OT_MergeModels(Operator):
     '''
     # pylint: disable=unused-argument, no-member
     bl_idname = "mcblend.merge_models"
-    bl_label = "Merge models"
+    bl_label = "合并模型"
     bl_options = {'REGISTER', 'UNDO'}
     bl_description = (
-        "Merge models of all selected armatures and create new textures for "
-        "them"
+        "合并所有所选骨架的模型，并为它们生成新贴图"
     )
 
     def draw(self, context: Context):
         layout = self.layout
         layout.label(
-            text="You're about to merge multiple using their main textures")
+            text="你即将使用各自的主贴图合并多个模型")
         row = layout.row()
         # layout.operator("mcblend.fix_uv")
         selected_objects = context.selected_objects

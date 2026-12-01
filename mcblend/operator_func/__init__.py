@@ -51,7 +51,7 @@ def export_model(
     armature = context.object  # an armature
     if armature is None or armature.type != 'ARMATURE':
         # Should never happen (checked in the operator)
-        raise ValueError("Selected object is not an armature")
+        raise ValueError("所选物体不是骨架")
     
     origin: Optional[Object] = None
     use_armature_origin: bool = get_mcblend(
@@ -87,7 +87,7 @@ def export_animation(
     armature = context.object  # an armature
     if armature is None or armature.type != 'ARMATURE':
         # Should never happen (checked in the operator)
-        raise ValueError("Selected object is not an armature")
+        raise ValueError("所选物体不是骨架")
     model_properties = get_mcblend(armature)
     anim_id = model_properties.active_animation
     anim_data = model_properties.animations[anim_id]
@@ -152,7 +152,7 @@ def export_camera_animation(
     camera = context.object  # an armature
     if camera is None or camera.type != 'CAMERA':
         # Should never happen (checked in the operator)
-        raise ValueError("Selected object is not a camera.")
+        raise ValueError("所选物体不是相机。")
 
 
 
@@ -198,7 +198,7 @@ def set_uvs(context: Context):
     armature = context.object # an armature
     if armature is None or armature.type != 'ARMATURE':
         # Should never happen (checked in the operator)
-        raise ValueError("Selected object is not an armature")
+        raise ValueError("所选物体不是骨架")
     model_properties = get_mcblend(armature)
     width = model_properties.texture_width
     height = model_properties.texture_height
@@ -278,7 +278,7 @@ def fix_uvs(context: Context) -> Vector2di:
     armature = context.object  # an armature
     if armature is None or armature.type != 'ARMATURE':
         # Should never happen (checked in the operator)
-        raise ValueError("Selected object is not an armature")
+        raise ValueError("所选物体不是骨架")
 
     origin: Object | None = None
     use_armature_origin: bool = get_mcblend(
@@ -337,7 +337,7 @@ def fix_uvs(context: Context) -> Vector2di:
                 elif first_index == 3:
                     new_crds = expected[[3, 2, 1, 0]]
                 else:
-                    raise RuntimeError('Invalid state')
+                    raise RuntimeError('无效状态')
             # Apply new_crds to the UV
             ordered_loop_indices = np.array(
                 polygon.side.loop_indices)[polygon.order,]
@@ -431,7 +431,7 @@ def inflate_objects(
     elif mode == 'ABSOLUTE':
         relative = False
     else:
-        raise ValueError(f'Unknown mode for set_inflate operator: {mode}')
+        raise ValueError(f'set_inflate 操作符的未知模式：{mode}')
 
     counter = 0
     for obj in objects:
@@ -589,7 +589,7 @@ def import_model_form_project(
             get_material_pattern_and_material = (
                 db_handler.get_entity_material_pattern_and_material)
         else:
-            raise ValueError("Expected 'entity' or 'attachable'")
+            raise ValueError("应为 'entity' 或 'attachable'")
         if len(material_pks) > 0:
             for rc_material_field_pk in material_pks:
                 pattern, material_full_name = (
@@ -618,7 +618,7 @@ def import_model_form_project(
         geo_path, geo_identifier = db_handler.get_geometry(geo_pk)
         geo_data = load_jsonc(geo_path).data
         if not isinstance(geo_data, dict):
-            raise ValueError(f"File {geo_path} is not a valid geometry file")
+            raise ValueError(f"文件 {geo_path} 不是有效的几何体文件")
         # # Import model
         model_loader = ModelLoader(geo_data, geo_identifier)
         warnings.extend(model_loader.warnings)
@@ -705,7 +705,7 @@ def apply_materials(context: Context):
     armature = context.object
     if armature is None or armature.type != 'ARMATURE':
         # TODO - this should never happen. Rewrite the code so it's guaranteed
-        raise ValueError("Selected object is not an armature")
+        raise ValueError("所选物体不是骨架")
     origin: Object | None = None
     use_armature_origin: bool = get_mcblend(
         armature).model_origin == ModelOriginType.ARMATURE.value
@@ -791,7 +791,7 @@ def prepare_physics_simulation(context: Context) -> Dict[str, Any]:
             armature is None
             or armature.type != 'ARMATURE'
             or not isinstance(armature.data, Armature)):
-        raise ValueError("Selected object is not an armature")
+        raise ValueError("所选物体不是骨架")
 
     origin = None
     use_armature_origin: bool = get_mcblend(
